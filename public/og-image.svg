@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff9fb"/>
+      <stop offset="100%" stop-color="#ffd6e8"/>
+    </linearGradient>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffb6c1"/>
+      <stop offset="100%" stop-color="#ff85a2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- 装饰猫爪 -->
+  <text x="90" y="160" font-size="64" opacity="0.25">🐾</text>
+  <text x="1060" y="520" font-size="72" opacity="0.25">🐾</text>
+  <text x="980" y="120" font-size="48" opacity="0.2">🐱</text>
+  <!-- Logo 圆 -->
+  <circle cx="600" cy="240" r="90" fill="url(#logo)"/>
+  <path d="M565 215 L545 175 L585 205 Z" fill="#fff"/>
+  <path d="M635 215 L655 175 L615 205 Z" fill="#fff"/>
+  <circle cx="578" cy="250" r="9" fill="#5a4a6a"/>
+  <circle cx="622" cy="250" r="9" fill="#5a4a6a"/>
+  <path d="M592 272 Q600 280 608 272" fill="none" stroke="#5a4a6a" stroke-width="4" stroke-linecap="round"/>
+  <!-- 标题 -->
+  <text x="600" y="400" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="72" fill="#4a3a4a">JOYComic</text>
+  <text x="600" y="455" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="600" font-size="32" fill="#8a7a8a">聚合 JMComic + Pica 双源的 iOS 漫画阅读器</text>
+  <text x="600" y="510" text-anchor="middle" font-family="Quicksand, sans-serif" font-size="24" fill="#e85d83" font-weight="600">一次输入 · 两个世界 · 统一追更</text>
+</svg>

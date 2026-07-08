@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joycomic.app/sitemap.xml

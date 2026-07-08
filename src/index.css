@@ -1,0 +1,86 @@
+/* ============================================================
+ * Tailwind v4 入口 + 主题令牌映射 — 猫娘工程师风
+ * Tailwind v4 用 @import "tailwindcss" 启用，设计令牌用 @theme 内联
+ * shadcn/ui 约定：在 @theme 里注册 --color-* / --radius-* 等 token，
+ * 这样 bg-primary / text-foreground / rounded-lg 等 utility 才能解析到变量
+ * 颜色用 RGB 三元组通道（配 / 透明度语法），原 theme.css 变量保留并存
+ * ============================================================ */
+@import "tailwindcss";
+
+@theme {
+  /* ---------- shadcn 语义色（RGB 通道，支持 bg-primary/10 透明度语法）---------- */
+  --color-background: 255 250 245;       /* #fffaf5 */
+  --color-foreground: 74 58 74;          /* #4a3a4a */
+  --color-card: 255 255 255;
+  --color-card-foreground: 74 58 74;
+  --color-popover: 255 255 255;
+  --color-popover-foreground: 74 58 74;
+
+  --color-primary: 255 133 162;         /* #ff85a2 猫娘主粉 */
+  --color-primary-foreground: 255 255 255;
+
+  --color-secondary: 255 244 247;       /* #fff4f7 */
+  --color-secondary-foreground: 232 93 131;
+
+  --color-muted: 255 244 247;
+  --color-muted-foreground: 138 122 138; /* #8a7a8a */
+
+  --color-accent: 255 214 232;          /* #ffd6e8 */
+  --color-accent-foreground: 232 93 131;
+
+  --color-destructive: 232 93 131;     /* #e85d83 深粉 */
+  --color-destructive-foreground: 255 255 255;
+
+  --color-border: 243 217 226;          /* #f3d9e2 */
+  --color-input: 243 217 226;
+  --color-ring: 255 133 162;
+
+  /* ---------- 圆角 ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;     /* 对应旧 --r-md */
+  --radius-lg: 1rem;        /* 对应旧 --r-lg 16→32, 32 当 xl */
+  --radius-xl: 1.5rem;
+
+  /* ---------- 容器/字体（点缀，主样式沿用 theme.css）---------- */
+  --color-lavender: #c9b6f0;
+  --color-peach: #ffd9c0;
+  --color-primary-soft: #ffb6c1;
+  --color-primary-tint: #ffd6e8;
+  --color-primary-deep: #e85d83;
+  --font-display: "Quicksand", "Noto Sans SC", -apple-system, sans-serif;
+  --font-body: "Noto Sans SC", "Quicksand", -apple-system, sans-serif;
+}
+
+/* 同时把变量映射到 :root，方便旧 theme.css 与内联 rgb(var(--primary)) 用法共存 */
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-primary-foreground);
+  --secondary: var(--color-secondary);
+  --secondary-foreground: var(--color-secondary-foreground);
+  --destructive: var(--color-destructive);
+  --destructive-foreground: var(--color-destructive-foreground);
+  --muted: var(--color-muted);
+  --muted-foreground: var(--color-muted-foreground);
+  --accent: var(--color-accent);
+  --accent-foreground: var(--color-accent-foreground);
+  --border: var(--color-border);
+  --input: var(--color-input);
+  --ring: var(--color-ring);
+  --card: var(--color-card);
+  --card-foreground: var(--color-card-foreground);
+  --popover: var(--color-popover);
+  --popover-foreground: var(--color-popover-foreground);
+  --radius: var(--radius-md);
+}
+
+/* 覆盖 Tailwind .container 最大宽度回主题档 1200px，并居中加横向内边距 (KISS)
+ * 用 @layer components 把这条规则置于 utilities 之前、不阻碍优先级 */
+@layer components {
+  .container {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+}
