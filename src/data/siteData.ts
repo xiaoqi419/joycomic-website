@@ -1,5 +1,8 @@
 export type StageKey = 'home' | 'detail' | 'reader' | 'video';
 
+export const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export interface HeroStage {
   key: StageKey;
   tabLabel: string;
@@ -15,7 +18,7 @@ export const HERO_STAGES: HeroStage[] = [
   {
     key: 'home',
     tabLabel: '多源首页',
-    src: '/mockups/home-light.jpg',
+    src: assetUrl('mockups/home-light.jpg'),
     alt: 'JoyComic 2.0 iOS 液态玻璃首页预览',
     orientation: 'portrait',
     title: '01 · 焕新液态玻璃首页',
@@ -25,7 +28,7 @@ export const HERO_STAGES: HeroStage[] = [
   {
     key: 'detail',
     tabLabel: '作品详情',
-    src: '/mockups/detail-light.jpg',
+    src: assetUrl('mockups/detail-light.jpg'),
     alt: 'JoyComic 2.0 漫画详情页与章节选集展示',
     orientation: 'portrait',
     title: '02 · 作品详情与极速续读',
@@ -35,7 +38,7 @@ export const HERO_STAGES: HeroStage[] = [
   {
     key: 'reader',
     tabLabel: '沉浸阅读',
-    src: '/mockups/reader-dark.jpg',
+    src: assetUrl('mockups/reader-dark.jpg'),
     alt: 'JoyComic 2.0 沉浸阅读悬浮控制栏展示',
     orientation: 'portrait',
     title: '03 · 沉浸式漫画阅读器',
@@ -45,7 +48,7 @@ export const HERO_STAGES: HeroStage[] = [
   {
     key: 'video',
     tabLabel: '高清追番',
-    src: '/mockups/video-landscape.jpg',
+    src: assetUrl('mockups/video-landscape.jpg'),
     alt: 'JoyComic 2.0 横屏高清动漫播放器展示',
     orientation: 'landscape',
     title: '04 · 原生高清动漫追番',

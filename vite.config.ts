@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 // Vite 配置 — 猫娘工程师风，简洁至上 (KISS)
 // shadcn/ui + Tailwind v4 接入：tailwindcss() 插件零配置 + @ 路径别名
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS ? '/joycomic-website/' : '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

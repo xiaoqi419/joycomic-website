@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BookOpen, Play, Sparkles } from 'lucide-react';
-import { MEDIA_FEATURES } from '../data/siteData';
+import { assetUrl, MEDIA_FEATURES } from '../data/siteData';
 
 type LabMode = 'reader' | 'video';
 
@@ -118,7 +118,11 @@ export function MediaLabSection() {
                   <img
                     id="lab-preview-img"
                     className={isSwapping ? 'is-swapping' : undefined}
-                    src={isReader ? '/mockups/reader-dark.jpg' : '/mockups/video-landscape.jpg'}
+                    src={
+                      isReader
+                        ? assetUrl('mockups/reader-dark.jpg')
+                        : assetUrl('mockups/video-landscape.jpg')
+                    }
                     alt={isReader ? 'JoyComic 沉浸阅读悬浮控制栏展示' : 'JoyComic 横屏高清动漫播放器展示'}
                   />
                 </div>
