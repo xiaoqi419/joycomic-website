@@ -2,28 +2,43 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F9F9FB" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090A0C" />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('joycomic-color-scheme');
+          if (saved === 'light' || saved === 'dark') {
+            document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', saved);
+          }
+        } catch (_) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Primary SEO -->
-    <title>JOYComic · 聚合 JMComic + Pica 双源的 iOS 漫画阅读器</title>
+    <title>JoyComic 2.0 · 多源漫画阅读与高清动漫影视 iOS 客户端</title>
     <meta
       name="description"
-      content="JOYComic 是一款 iOS 漫画阅读 App，聚合 JMComic（禁漫天堂）与 Pica（哔咔漫画）双源，提供统一的搜索、阅读、收藏体验。支持竖滑/分页阅读、双源并行搜索、全本下载、深色主题与中英日国际化。"
+      content="JoyComic 2.0（Build 4）全新重构 Liquid Glass 原生交互界面，内置 6 大漫画适配源与可热插拔声明式 JSON 规则引擎，集成 ReaderV2 调度内核、MediaKit 多线路硬解影视播放、O(1) 离线完整性校验、WebDAV Schema v4 原子备份与 DoH 多节点自愈。"
     />
-    <meta name="keywords" content="JOYComic,漫画阅读器,iOS,禁漫,Pica,哔咔,漫画 App,React Native,双源聚合" />
+    <meta
+      name="keywords"
+      content="JoyComic,JoyComic 2.0,iOS 漫画阅读器,多源漫画,禁漫天堂,哔咔漫画,E-Hentai,Hitomi,ReaderV2,MediaKit,HLS 动漫"
+    />
     <meta name="author" content="xiaoqi419" />
-    <meta name="theme-color" content="#ffb6c1" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://joycomic.app/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="JOYComic" />
-    <meta property="og:title" content="JOYComic · 聚合双源的 iOS 漫画阅读器" />
+    <meta property="og:site_name" content="JoyComic" />
+    <meta property="og:title" content="JoyComic 2.0 · 多源聚流，一境尽览" />
     <meta
       property="og:description"
-      content="一次输入，两个源的结果并行展示。竖滑/分页阅读、双源并行搜索、全本下载、深色主题，专为漫画爱好者打造。"
+      content="内置 6 大漫画源 + 声明式 JSON 规则扩展、ReaderV2 首帧容错调度、MediaKit 原生直放影视、WebDAV v4 原子同步与 DoH 自愈。"
     />
     <meta property="og:url" content="https://joycomic.app/" />
     <meta property="og:image" content="/og-image.svg" />
@@ -31,27 +46,32 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="JOYComic · 聚合双源的 iOS 漫画阅读器" />
-    <meta name="twitter:description" content="聚合 JMComic + Pica 双源，统一搜索/阅读/收藏体验。" />
+    <meta name="twitter:title" content="JoyComic 2.0 · 多源漫画与高清动漫影视 iOS 客户端" />
+    <meta
+      name="twitter:description"
+      content="6 大内置漫画源 + 声明式规则扩展 + MediaKit 原生直放影视，全面升级 2.0.0+4。"
+    />
     <meta name="twitter:image" content="/og-image.svg" />
 
-    <!-- 预连接，加速字体加载 -->
+    <!-- Non-blocking Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
 
-    <!-- 结构化数据：帮助搜索引擎理解产品 -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "JOYComic",
+        "name": "JoyComic",
+        "softwareVersion": "2.0.0+4",
         "operatingSystem": "iOS",
         "applicationCategory": "EntertainmentApplication",
-        "description": "聚合 JMComic + Pica 双源的 iOS 漫画阅读器",
+        "description": "多源漫画阅读与高清动漫影视 iOS 客户端：内置 6 大漫画源 + 声明式 JSON 规则引擎、ReaderV2、MediaKit 影视直放、WebDAV Schema v4 原子同步与 DoH 自愈。",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     </script>

@@ -1,58 +1,20 @@
-# JOYComic 官网 ✨
+# JoyComic 2.0 官方网站
 
-> 聚合 JMComic + Pica 双源的 iOS 漫画阅读器 · 官网
+面向 **JoyComic 2.0.0 (Build 4)** 的独立官方网站工程（React 19 + TypeScript + Vite + Tailwind CSS v4），与主应用仓库 `e:\joycomic\joycomic` 完全隔离维护。
 
-为 [JOYComic iOS App](https://github.com/xiaoqi419/joycomic-ios) 打造的产品展示官网，**猫娘工程师风**调性：白 + 粉柔色、圆润字体、可爱元素、猫咪点缀。
+## 核心展示内容
 
-## 技术栈
+- **多源阅读枢纽**：6 大内置漫画源（`picacg`、`jm`、`eh`、`hitomi`、`htmanga`、`nhentai`）+ 声明式 JSON 规则引擎（`DeclarativeRuleSourceAdapter`）+ MacCMS v10 / JM 影视管线。
+- **实机硬件舞台**：支持 `多源首页` / `作品详情` / `ReaderV2` / `影视硬解` 四态切换，包含共享胶囊指示器、3D 指针俯仰倾斜、高光反射以及 9:19 至 16:9 横屏硬解平滑形变。
+- **ReaderV2 & MediaKit 双引擎实验室**：实机对比展示漫画 3 页窗口预载调度、首帧解码熔断与 MediaKit 硬件解码复用遥测状态。
+- **离线防呆与同步体系**：O(1) 图像容器头尾校验、HTML/JSON/纯文本假图拦截、SQLite Schema v4 WebDAV 原子备份与 DoH 多节点自愈。
+- **GPU 合成级动画与可访问性**：顶部滚动阅读进度条（`animation-timeline: scroll()` + `rAF` 降级）、Hero 遮罩上浮编排、分段交错入场、`prefers-color-scheme` 无闪烁浅深主题切换及 `@starting-style` + `transition-behavior: allow-discrete` 原生 `<dialog>` 出入场动画。
 
-- **React 19** + **Vite 5** (SPA)
-- **React Router 6** (单页 + /contact 独立路由)
-- **Framer Motion** (滚动入场/交互动画)
-- 纯 CSS 变量主题系统，无 UI 框架依赖（轻量，KISS）
-
-## 目录结构
-
-```
-src/
-├── main.jsx                # 入口
-├── App.jsx                 # 路由布局
-├── styles/
-│   ├── theme.css           # 主题 token（猫娘工程师风配色）
-│   └── global.css          # 全局样式 + reset
-├── data/features.js        # 功能/技术栈/导航数据集中管理 (DRY)
-├── hooks/useInView.js      # 滚动入场动画 hook
-├── components/
-│   ├── Navbar.jsx          # 滚动渐变 + 移动端汉堡菜单
-│   ├── Footer.jsx          # 版权/链接/免责声明
-│   └── ui/
-│       ├── Section.jsx
-│       ├── SectionHeader.jsx
-│       └── PhoneMockup.jsx # 纯 CSS iPhone 阅读界面模拟
-└── sections/
-    ├── Hero.jsx            # 首屏 + 双 CTA + 手机预览
-    ├── Features.jsx        # 功能分组卡片 + 技术栈徽章
-    ├── Screenshots.jsx     # 视图切换轮播
-    ├── Download.jsx        # 三步安装说明
-    └── Contact.jsx         # 联系表单(前端校验+反馈态)
-```
-
-## 开发
+## 本地开发命令
 
 ```bash
-npm install      # 安装依赖
-npm run dev      # 开发预览 (http://localhost:5173)
-npm run build    # 生产构建 (输出到 dist/)
-npm run preview  # 预览构建产物
+npm install
+npm run dev      # 启动本地开发服务器 (http://localhost:5173)
+npm run build    # 构建生产包到 dist/
+npm run preview  # 本地预览生产构建结果
 ```
-
-## 待主人补充
-
-- **真实截图**：README 标注"截图待添加"，当前用 `PhoneMockup` 占位。补图后放到 `public/` 并在 `Screenshots.jsx` 替换。
-- **下载链接**：`src/data/features.js` 的 `siteMeta.downloadUrl` 目前指向 GitHub Releases，按需替换。
-- **表单对接**：`Contact.jsx` 当前为前端模拟提交。如需真实接收，对接 Formspree/Web3Forms 或自建后端。
-- **域名**：`index.html` 与 `sitemap.xml` 中 `https://joycomic.app/` 为占位，部署时替换为真实域名。
-
-## 设计原则
-
-遵循 KISS / YAGNI / DRY / SOLID — 数据集中管理、组件单一职责、样式通过 CSS 变量统一、过度的未来特性不做预留。

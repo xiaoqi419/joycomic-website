@@ -1,9 +1,9 @@
 {
   "name": "joycomic-website",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "JOYComic 官网 — 聚合 JMComic + Pica 双源的 iOS 漫画阅读器",
+  "description": "JoyComic 2.0 官网 — 多源漫画阅读与高清动漫影视 iOS 客户端",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,16 +11,9 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.2",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "framer-motion": "^11.3.0",
     "lucide-react": "^1.23.0",
-    "ogl": "^1.0.11",
-    "radix-ui": "^1.6.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-router-dom": "^6.26.0",
-    "tailwind-merge": "^3.6.0",
     "tailwindcss": "^4.3.2"
   },
   "devDependencies": {

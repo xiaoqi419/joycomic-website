@@ -1,103 +1,104 @@
-import { useEffect, useState } from 'react'
-import { Menu, X, Download, Cat } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { navLinks, siteMeta } from '@/data/features'
+import { useState } from 'react';
+import { ArrowUpRight, BookOpen, Moon, Sun } from 'lucide-react';
 
-//! 导航栏 — 顶部固定 + 滚动渐变 + 移动端汉堡菜单
-//  shadcn Button + lucide icon，禁 emoji，Tailwind class 替代内嵌 <style>
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+interface NavbarProps {
+  onToggleTheme: () => void;
+  onOpenDownload: () => void;
+}
 
-  // 滚动时切换顶栏样式
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+const NAV_ITEMS = [
+  { href: '#sources', label: '多源引擎', mobileLabel: '多源引擎架构' },
+  { href: '#media', label: '阅读与影视', mobileLabel: 'ReaderV2 与影视' },
+  { href: '#resilience', label: '离线与同步', mobileLabel: '离线资产与同步' },
+  { href: '#release', label: '2.0 架构清单', mobileLabel: '2.0 发布清单' },
+];
 
-  // 菜单项点击后收起
-  const handleNav = () => setMenuOpen(false)
+export function Navbar({ onToggleTheme, onOpenDownload }: NavbarProps) {
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-[100] transition-all duration-300 ${
-        scrolled
-          ? 'bg-[rgb(var(--color-background))]/85 shadow-sm backdrop-blur-xl saturate-150 py-2.5'
-          : 'bg-transparent py-4'
-      }`}
-      role="banner"
-    >
-      <div className="container flex items-center justify-between gap-6">
-        {/* Logo */}
-        <a href="#top" className="flex items-center gap-2 font-display text-[1.4rem] font-bold tracking-tight" aria-label={`${siteMeta.name} 首页`}>
-          <Cat className="size-6 drop-shadow-[0_2px_4px_rgba(255,133,162,0.3)]" />
-          <span className="text-foreground">
-            JOY<span className="text-[rgb(var(--color-primary-deep))]">Comic</span>
-          </span>
-        </a>
-
-        {/* 桌面菜单 */}
-        <nav className="hidden md:flex md:gap-7" aria-label="主导航">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="group relative text-[0.98rem] font-medium text-muted-foreground transition-colors hover:text-[rgb(var(--color-primary-deep))]"
-            >
-              {l.label}
-              <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 rounded-full bg-gradient-to-r from-[rgb(var(--color-primary))] to-[rgb(var(--color-lavender))] transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
-        </nav>
-
-        {/* 桌面 CTA */}
-        <Button asChild className="hidden md:inline-flex">
-          <a href={siteMeta.downloadUrl} target="_blank" rel="noopener noreferrer" className="gap-2">
-            <Download className="size-4" />
-            下载 IPA
+    <>
+      <div className="island-header-wrap">
+        <nav className="island-nav" aria-label="主导航">
+          <a className="brand-link" href="#top">
+            <span className="brand-mark" aria-hidden="true">
+              <BookOpen size={15} strokeWidth={1.85} />
+            </span>
+            <span className="brand-name">JoyComic</span>
+            <span className="version-chip">2.0.0</span>
           </a>
-        </Button>
 
-        {/* 移动端汉堡按钮 */}
+          <div className="nav-links">
+            {NAV_ITEMS.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </div>
+
+          <div className="nav-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              id="theme-toggle-btn"
+              aria-label="切换浅色与深色主题"
+              onClick={onToggleTheme}
+            >
+              <span className="theme-icon-light" aria-hidden="true">
+                <Moon size={16} strokeWidth={1.7} />
+              </span>
+              <span className="theme-icon-dark" aria-hidden="true">
+                <Sun size={16} strokeWidth={1.7} />
+              </span>
+            </button>
+
+            <button type="button" className="btn-island" onClick={onOpenDownload}>
+              <span>获取 2.0 IPA</span>
+              <span className="btn-island-circle" aria-hidden="true">
+                <ArrowUpRight size={14} strokeWidth={1.9} />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              id="mobile-menu-btn"
+              aria-label="展开导航菜单"
+              aria-expanded={drawerOpen}
+              onClick={() => setDrawerOpen((prev) => !prev)}
+            >
+              <span className="hamburger-line" />
+              <span className="hamburger-line" />
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div
+        className={`mobile-drawer${drawerOpen ? ' open' : ''}`}
+        id="mobile-drawer"
+        aria-hidden={!drawerOpen}
+      >
+        {NAV_ITEMS.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            onClick={() => setDrawerOpen(false)}
+          >
+            {item.mobileLabel}
+          </a>
+        ))}
         <button
-          className="flex flex-col gap-1.5 p-2 md:hidden"
-          aria-label="切换菜单"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen((v) => !v)}
+          type="button"
+          id="mobile-open-download"
+          onClick={() => {
+            setDrawerOpen(false);
+            onOpenDownload();
+          }}
         >
-          {menuOpen ? <X className="size-6 text-foreground" /> : <Menu className="size-6 text-foreground" />}
+          获取 iOS 2.0.0
         </button>
       </div>
-
-      {/* 移动端展开菜单 */}
-      <div
-        className={`overflow-hidden bg-[rgb(var(--color-background))]/97 backdrop-blur-xl transition-all duration-400 md:hidden ${
-          menuOpen ? 'max-h-[440px] shadow-md' : 'max-h-0'
-        }`}
-        id="mobile-menu"
-      >
-        <nav className="flex flex-col gap-1 px-6 pb-6 pt-4" aria-label="移动端导航">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={handleNav}
-              className="border-b border-border px-2 py-3.5 font-medium text-foreground transition-all hover:pl-4 hover:text-[rgb(var(--color-primary-deep))]"
-            >
-              {l.label}
-            </a>
-          ))}
-          <Button asChild className="mt-4">
-            <a href={siteMeta.downloadUrl} target="_blank" rel="noopener noreferrer" onClick={handleNav} className="gap-2">
-              <Download className="size-4" />
-              下载 IPA
-            </a>
-          </Button>
-        </nav>
-      </div>
-    </header>
-  )
+    </>
+  );
 }

@@ -1,51 +1,37 @@
-import { Routes, Route } from 'react-router-dom'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-import Hero from '@/sections/Hero'
-import Features from '@/sections/Features'
-import Screenshots from '@/sections/Screenshots'
-import Download from '@/sections/Download'
-import Contact from '@/sections/Contact'
+import { useState } from 'react';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
+import { DownloadModal } from './components/DownloadModal';
+import { Footer } from './components/Footer';
+import { HeroSection } from './components/HeroSection';
+import { MediaLabSection } from './components/MediaLabSection';
+import { MultiSourceStudio } from './components/MultiSourceStudio';
+import { Navbar } from './components/Navbar';
+import { ReleaseLedger } from './components/ReleaseLedger';
+import { ResilienceBento } from './components/ResilienceBento';
+import { useScrollChoreography } from './hooks/useScrollChoreography';
+import { useTheme } from './hooks/useTheme';
 
-//! 根组件 —— 单页结构 + 联系页独立路由
-//  主体为单页滚动（锚点跳转），联系页另开一条路由方便直接访问
-export default function App() {
-  return (
-    <div className="app">
-      <Navbar />
+export function App() {
+  const { toggleTheme } = useTheme();
+  const [downloadOpen, setDownloadOpen] = useState(false);
 
-      <main>
-        <Routes>
-          {/* 联系页独立路由 */}
-          <Route path="/contact" element={<ContactPage />} />
-          {/* 首页单页滚动 */}
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </main>
+  useScrollChoreography();
 
-      <Footer />
-    </div>
-  )
-}
-
-function Home() {
   return (
     <>
-      <Hero />
-      <Features />
-      <Screenshots />
-      <Download />
-      {/* Contact 作为首页锚点区，也可通过 /contact 直接访问 */}
-      <Contact />
+      <AmbientBackdrop />
+      <Navbar onToggleTheme={toggleTheme} onOpenDownload={() => setDownloadOpen(true)} />
+      <main id="top">
+        <HeroSection onOpenDownload={() => setDownloadOpen(true)} />
+        <MultiSourceStudio />
+        <MediaLabSection />
+        <ResilienceBento />
+        <ReleaseLedger onOpenDownload={() => setDownloadOpen(true)} />
+      </main>
+      <Footer />
+      <DownloadModal open={downloadOpen} onClose={() => setDownloadOpen(false)} />
     </>
-  )
+  );
 }
 
-function ContactPage() {
-  // 独立联系页：顶部留白后直接放 Contact 区
-  return (
-    <div style={{ paddingTop: '120px' }}>
-      <Contact standalone />
-    </div>
-  )
-}
+export default App;
