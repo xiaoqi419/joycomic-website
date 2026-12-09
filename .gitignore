@@ -33,3 +33,7 @@ logs
 
 # Claude Code 本地配置（含机器敏感路径，不入库）
 .claude/settings.local.json
+
+# Vercel 本地关联
+.vercel
+
