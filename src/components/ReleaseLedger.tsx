@@ -32,11 +32,19 @@ export function ReleaseLedger({ onOpenDownload }: ReleaseLedgerProps) {
       <section className="site-section" id="release">
         <div className="site-container">
           <div className="section-header reveal-on-scroll">
-            <span className="eyebrow">
+            <span
+              className="eyebrow reveal-stagger-child"
+              style={{ '--idx': 0 } as React.CSSProperties}
+            >
               <span className="eyebrow-dot" />
               2.0 全新升级
             </span>
-            <h2 className="section-title">重构不止于外观，每一处体验都重新打磨。</h2>
+            <h2
+              className="section-title reveal-stagger-child"
+              style={{ '--idx': 1 } as React.CSSProperties}
+            >
+              重构不止于外观，每一处体验都重新打磨。
+            </h2>
           </div>
 
           <div className="ledger-list">
@@ -44,13 +52,7 @@ export function ReleaseLedger({ onOpenDownload }: ReleaseLedgerProps) {
               <div
                 key={row.tag}
                 className="ledger-row reveal-on-scroll"
-                style={
-                  {
-                    '--reveal-delay': `${row.revealDelayMs}ms`,
-                    '--entry-start': row.entryStart,
-                    '--entry-end': row.entryEnd,
-                  } as React.CSSProperties
-                }
+                style={{ '--reveal-delay': `${row.revealDelayMs}ms` } as React.CSSProperties}
               >
                 <span className="ledger-tag">{row.tag}</span>
                 <div>
@@ -66,7 +68,10 @@ export function ReleaseLedger({ onOpenDownload }: ReleaseLedgerProps) {
 
       <section className="site-section" id="download">
         <div className="site-container">
-          <div className="double-bezel reveal-on-scroll">
+          <div
+            className="double-bezel reveal-on-scroll"
+            style={{ '--reveal-delay': '80ms' } as React.CSSProperties}
+          >
             <div className="double-bezel-core cta-core">
               <div>
                 <h2 className="cta-title">升级至 JoyComic 2.0</h2>

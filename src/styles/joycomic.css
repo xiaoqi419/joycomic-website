@@ -1621,36 +1621,42 @@ dialog::backdrop {
   gap: 10px;
 }
 
-/* Scroll entry choreography adhering to modern-web-guidance */
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(28px) scale(0.975);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
+/* Progressive sequential scroll-down reveal cascade */
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .reveal-on-scroll {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry var(--entry-start, 0%) entry var(--entry-end, 34%);
-    }
-  }
-  .reveal-fallback {
+  html.js-scroll-reveal .reveal-on-scroll {
     opacity: 0;
-    transform: translateY(24px) scale(0.98);
+    transform: translate3d(0, 46px, 0) scale(0.965);
     transition:
-      opacity 720ms var(--ease-spring) var(--reveal-delay, 0ms),
-      transform 720ms var(--ease-spring) var(--reveal-delay, 0ms);
+      opacity 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 820ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    will-change: transform, opacity;
   }
-  .reveal-fallback.is-visible {
+
+  html.js-scroll-reveal .reveal-on-scroll[data-reveal="left"] {
+    transform: translate3d(-32px, 18px, 0) scale(0.975);
+  }
+
+  html.js-scroll-reveal .reveal-on-scroll[data-reveal="right"] {
+    transform: translate3d(32px, 18px, 0) scale(0.975);
+  }
+
+  html.js-scroll-reveal .reveal-on-scroll.is-visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  html.js-scroll-reveal .reveal-on-scroll .reveal-stagger-child {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.98);
+    transition:
+      opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + var(--idx, 0) * 85ms + 70ms),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + var(--idx, 0) * 85ms + 70ms);
+    will-change: transform, opacity;
+  }
+
+  html.js-scroll-reveal .reveal-on-scroll.is-visible .reveal-stagger-child {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 

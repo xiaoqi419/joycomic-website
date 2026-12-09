@@ -3,12 +3,23 @@ export function ResilienceBento() {
     <section className="site-section" id="resilience">
       <div className="site-container">
         <div className="section-header reveal-on-scroll">
-          <span className="eyebrow">
+          <span
+            className="eyebrow reveal-stagger-child"
+            style={{ '--idx': 0 } as React.CSSProperties}
+          >
             <span className="eyebrow-dot" />
             离线与云同步
           </span>
-          <h2 className="section-title">断网也能安心续读，换机也能原封还原。</h2>
-          <p className="section-lead">
+          <h2
+            className="section-title reveal-stagger-child"
+            style={{ '--idx': 1 } as React.CSSProperties}
+          >
+            断网也能安心续读，换机也能原封还原。
+          </h2>
+          <p
+            className="section-lead reveal-stagger-child"
+            style={{ '--idx': 2 } as React.CSSProperties}
+          >
             把下载保存、PDF 分享、线路切换与跨设备云备份做得可靠省心，随时随地想看就看。
           </p>
         </div>
@@ -16,13 +27,7 @@ export function ResilienceBento() {
         <div className="bento-grid">
           <div
             className="double-bezel bento-span-7 reveal-on-scroll"
-            style={
-              {
-                '--reveal-delay': '0ms',
-                '--entry-start': '0%',
-                '--entry-end': '28%',
-              } as React.CSSProperties
-            }
+            style={{ '--reveal-delay': '0ms' } as React.CSSProperties}
           >
             <div className="double-bezel-core bento-inner">
               <div>
@@ -33,19 +38,31 @@ export function ResilienceBento() {
                 </p>
               </div>
               <div className="check-matrix" aria-label="离线保护体验示例">
-                <div className="check-cell">
+                <div
+                  className="check-cell reveal-stagger-child"
+                  style={{ '--idx': 0 } as React.CSSProperties}
+                >
                   <span>常规高清漫画页</span>
                   <span className="status-tag">清晰可读</span>
                 </div>
-                <div className="check-cell">
+                <div
+                  className="check-cell reveal-stagger-child"
+                  style={{ '--idx': 1 } as React.CSSProperties}
+                >
                   <span>偶发裂图或加载不全</span>
                   <span className="status-tag status-tag--warn">自动重下</span>
                 </div>
-                <div className="check-cell">
+                <div
+                  className="check-cell reveal-stagger-child"
+                  style={{ '--idx': 2 } as React.CSSProperties}
+                >
                   <span>已下载章节缺页</span>
                   <span className="status-tag status-tag--warn">一键补全</span>
                 </div>
-                <div className="check-cell">
+                <div
+                  className="check-cell reveal-stagger-child"
+                  style={{ '--idx': 3 } as React.CSSProperties}
+                >
                   <span>无网络环境续读</span>
                   <span className="status-tag">直读本地</span>
                 </div>
@@ -55,13 +72,7 @@ export function ResilienceBento() {
 
           <div
             className="double-bezel bento-span-5 reveal-on-scroll"
-            style={
-              {
-                '--reveal-delay': '110ms',
-                '--entry-start': '6%',
-                '--entry-end': '36%',
-              } as React.CSSProperties
-            }
+            style={{ '--reveal-delay': '120ms' } as React.CSSProperties}
           >
             <div className="double-bezel-core bento-inner">
               <div>
@@ -72,15 +83,24 @@ export function ResilienceBento() {
                 </p>
               </div>
               <div className="sync-preview-list" aria-label="云同步内容示例">
-                <div className="sync-preview-row">
+                <div
+                  className="sync-preview-row reveal-stagger-child"
+                  style={{ '--idx': 0 } as React.CSSProperties}
+                >
                   <span>漫画书架与阅读进度</span>
                   <span className="status-tag">已同步</span>
                 </div>
-                <div className="sync-preview-row">
+                <div
+                  className="sync-preview-row reveal-stagger-child"
+                  style={{ '--idx': 1 } as React.CSSProperties}
+                >
                   <span>单图收藏与分类标签</span>
                   <span className="status-tag">已同步</span>
                 </div>
-                <div className="sync-preview-row">
+                <div
+                  className="sync-preview-row reveal-stagger-child"
+                  style={{ '--idx': 2 } as React.CSSProperties}
+                >
                   <span>追番历史与精准续播点</span>
                   <span className="status-tag">已同步</span>
                 </div>
@@ -90,13 +110,7 @@ export function ResilienceBento() {
 
           <div
             className="double-bezel bento-span-6 reveal-on-scroll"
-            style={
-              {
-                '--reveal-delay': '180ms',
-                '--entry-start': '4%',
-                '--entry-end': '34%',
-              } as React.CSSProperties
-            }
+            style={{ '--reveal-delay': '200ms' } as React.CSSProperties}
           >
             <div className="double-bezel-core bento-inner">
               <div>
@@ -111,13 +125,7 @@ export function ResilienceBento() {
 
           <div
             className="double-bezel bento-span-6 reveal-on-scroll"
-            style={
-              {
-                '--reveal-delay': '260ms',
-                '--entry-start': '10%',
-                '--entry-end': '40%',
-              } as React.CSSProperties
-            }
+            style={{ '--reveal-delay': '320ms' } as React.CSSProperties}
           >
             <div className="double-bezel-core bento-inner">
               <div>

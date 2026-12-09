@@ -23,17 +23,31 @@ export function MultiSourceStudio() {
     <section className="site-section" id="sources">
       <div className="site-container">
         <div className="section-header reveal-on-scroll">
-          <span className="eyebrow">
+          <span
+            className="eyebrow reveal-stagger-child"
+            style={{ '--idx': 0 } as React.CSSProperties}
+          >
             <span className="eyebrow-dot" />
             多源聚合
           </span>
-          <h2 className="section-title">不只是双源，更是随心拓展的阅读枢纽。</h2>
-          <p className="section-lead">
+          <h2
+            className="section-title reveal-stagger-child"
+            style={{ '--idx': 1 } as React.CSSProperties}
+          >
+            不只是双源，更是随心拓展的阅读枢纽。
+          </h2>
+          <p
+            className="section-lead reveal-stagger-child"
+            style={{ '--idx': 2 } as React.CSSProperties}
+          >
             内置六大热门漫画与影视站点，并支持自由扩展更多站源。无论你习惯看哪一家，都能在同一套搜索、收藏与离线书架里顺畅使用。
           </p>
         </div>
 
-        <div className="double-bezel reveal-on-scroll">
+        <div
+          className="double-bezel reveal-on-scroll"
+          style={{ '--reveal-delay': '80ms' } as React.CSSProperties}
+        >
           <div className="double-bezel-core source-studio-core">
             <div className="source-rail" role="tablist" aria-label="支持站点与扩展">
               <div className="source-rail-label">支持站点与扩展</div>
@@ -86,8 +100,12 @@ export function MultiSourceStudio() {
               </div>
 
               <div className="source-highlights" aria-label="站点特性亮点">
-                {activeSpec.highlights.map((item) => (
-                  <div key={item.label} className="source-highlight-card">
+                {activeSpec.highlights.map((item, idx) => (
+                  <div
+                    key={item.label}
+                    className="source-highlight-card reveal-stagger-child"
+                    style={{ '--idx': idx } as React.CSSProperties}
+                  >
                     <span className="source-highlight-label">{item.label}</span>
                     <span className="source-highlight-value">{item.value}</span>
                   </div>

@@ -39,28 +39,35 @@ export function MediaLabSection() {
     <section className="site-section" id="media">
       <div className="site-container">
         <div className="split-grid">
-          <div className="reveal-on-scroll">
-            <span className="eyebrow">
-              <span className="eyebrow-dot" />
-              漫影双栖
-            </span>
-            <h2 className="section-title">读漫看番，同等流畅精准。</h2>
-            <p className="section-lead" style={{ marginBottom: 32 }}>
-              2.0 全面焕新了漫画翻页调度与高清视频播放器，把每一次滑动、双击缩放、切集和换线都打磨得顺手自然。
-            </p>
+          <div>
+            <div className="reveal-on-scroll">
+              <span
+                className="eyebrow reveal-stagger-child"
+                style={{ '--idx': 0 } as React.CSSProperties}
+              >
+                <span className="eyebrow-dot" />
+                漫影双栖
+              </span>
+              <h2
+                className="section-title reveal-stagger-child"
+                style={{ '--idx': 1 } as React.CSSProperties}
+              >
+                读漫看番，同等流畅精准。
+              </h2>
+              <p
+                className="section-lead reveal-stagger-child"
+                style={{ '--idx': 2, marginBottom: 32 } as React.CSSProperties}
+              >
+                2.0 全面焕新了漫画翻页调度与高清视频播放器，把每一次滑动、双击缩放、切集和换线都打磨得顺手自然。
+              </p>
+            </div>
 
             <ul className="feature-list">
               {MEDIA_FEATURES.map((item) => (
                 <li
                   key={item.id}
                   className="feature-row reveal-on-scroll"
-                  style={
-                    {
-                      '--reveal-delay': `${item.revealDelayMs}ms`,
-                      '--entry-start': item.entryStart,
-                      '--entry-end': item.entryEnd,
-                    } as React.CSSProperties
-                  }
+                  style={{ '--reveal-delay': `${item.revealDelayMs}ms` } as React.CSSProperties}
                 >
                   <span className="feature-icon" aria-hidden="true">
                     {renderIcon(item.icon)}
@@ -74,7 +81,11 @@ export function MediaLabSection() {
             </ul>
           </div>
 
-          <div className="double-bezel reveal-on-scroll">
+          <div
+            className="double-bezel reveal-on-scroll"
+            data-reveal="right"
+            style={{ '--reveal-delay': '140ms' } as React.CSSProperties}
+          >
             <div className="double-bezel-core media-lab-frame">
               <div className="media-lab-controls">
                 <div className="seg-group" aria-label="双模式预览切换">
