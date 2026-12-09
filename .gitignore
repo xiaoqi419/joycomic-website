@@ -37,3 +37,4 @@ logs
 # Vercel 本地关联
 .vercel
 
+.env*
