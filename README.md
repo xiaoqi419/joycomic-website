@@ -1,5 +1,7 @@
 # JoyComic 2.0 官方网站
 
+- **线上地址**：https://joycomic.ojason.top
+
 面向 **JoyComic 2.0** 的独立官方网站工程（React 19 + TypeScript + Vite + Tailwind CSS v4），与主应用仓库 `e:\joycomic\joycomic` 隔离维护。
 
 ## 核心内容亮点
