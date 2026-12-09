@@ -113,7 +113,7 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
       <div className="dialog-body">
         <div className="dialog-head">
           <div>
-            <span className="version-chip">v2.0.0 · Build 4</span>
+            <span className="version-chip">JoyComic 2.0 · iOS</span>
             <h1 id="download-modal-title" style={{ marginTop: 8 }}>
               安装 JoyComic 2.0 for iOS
             </h1>
@@ -131,19 +131,16 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
 
         <ul className="install-steps">
           <li>
-            <strong>1. 从 GitHub Releases 获取最新版 IPA</strong>
-            前往官方仓库 <code style={{ fontFamily: 'var(--font-mono)' }}>xiaoqi419/JoyComic/releases</code> 下载{' '}
-            <code style={{ fontFamily: 'var(--font-mono)' }}>JoyComic-v2.0.0+4-ios.ipa</code>。
+            <strong>1. 从发布页获取最新版 IPA</strong>
+            前往官方 GitHub Releases 页面下载最新版 <code style={{ fontFamily: 'var(--font-mono)' }}>JoyComic 2.0 IPA</code> 安装包。
           </li>
           <li>
-            <strong>2. 签名安装工具</strong>
-            推荐使用 TrollStore（巨魔永久签）直接安装；非巨魔设备可通过 AltStore、SideStore 或 Sideloadly 进行自签安装。
+            <strong>2. 安装到 iPhone 或 iPad</strong>
+            支持 TrollStore（巨魔商店）免签永久安装，也可通过 AltStore、SideStore 或 Sideloadly 进行常规自签安装。
           </li>
           <li>
-            <strong>3. 旧版本数据迁移</strong>
-            Build 4 支持直接覆盖安装并无损将本地阅读与播放数据库从{' '}
-            <code style={{ fontFamily: 'var(--font-mono)' }}>v3</code> 自动升级至{' '}
-            <code style={{ fontFamily: 'var(--font-mono)' }}>v4</code>，WebDAV 旧备份亦可直接导入恢复。
+            <strong>3. 老用户无缝升级</strong>
+            已有旧版用户可直接覆盖安装，原有书架收藏、阅读记录与 WebDAV 云端备份均可直接继承使用。
           </li>
         </ul>
 
@@ -163,7 +160,7 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>前往 Releases</span>
+            <span>前往下载页</span>
             <span className="btn-island-circle" aria-hidden="true">
               <ArrowUpRight size={14} strokeWidth={1.9} />
             </span>

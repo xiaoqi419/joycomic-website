@@ -34,9 +34,9 @@ export function ReleaseLedger({ onOpenDownload }: ReleaseLedgerProps) {
           <div className="section-header reveal-on-scroll">
             <span className="eyebrow">
               <span className="eyebrow-dot" />
-              RELEASE LEDGER · 2.0.0+4
+              2.0 全新升级
             </span>
-            <h2 className="section-title">重构不止于外观，每一行边界都经过复验。</h2>
+            <h2 className="section-title">重构不止于外观，每一处体验都重新打磨。</h2>
           </div>
 
           <div className="ledger-list">
@@ -70,7 +70,7 @@ export function ReleaseLedger({ onOpenDownload }: ReleaseLedgerProps) {
             <div className="double-bezel-core cta-core">
               <div>
                 <h2 className="cta-title">升级至 JoyComic 2.0</h2>
-                <p className="section-lead">原生 Flutter iOS 构建 · 版本 2.0.0 (Build 4) · 准备就绪</p>
+                <p className="section-lead">iOS 原生体验 · 2.0 正式版 · 准备就绪</p>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                 <button
@@ -80,7 +80,7 @@ export function ReleaseLedger({ onOpenDownload }: ReleaseLedgerProps) {
                   onPointerMove={handleCtaPointerMove}
                   onPointerLeave={handleCtaPointerLeave}
                 >
-                  <span>查看安装方式与安装包</span>
+                  <span>查看安装指南与安装包</span>
                   <span className="btn-island-circle" aria-hidden="true">
                     <Download size={16} strokeWidth={1.9} />
                   </span>

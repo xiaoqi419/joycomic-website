@@ -5,11 +5,11 @@ export function ResilienceBento() {
         <div className="section-header reveal-on-scroll">
           <span className="eyebrow">
             <span className="eyebrow-dot" />
-            ENGINEERING RESILIENCE
+            离线与云同步
           </span>
           <h2 className="section-title">断网也能安心续读，换机也能原封还原。</h2>
           <p className="section-lead">
-            把边界防御写入下载、PDF 导出、DNS 解析和备份同步的每一层，让复杂网络环境下依然稳如磐石。
+            把下载保存、PDF 分享、线路切换与跨设备云备份做得可靠省心，随时随地想看就看。
           </p>
         </div>
 
@@ -26,28 +26,28 @@ export function ResilienceBento() {
           >
             <div className="double-bezel-core bento-inner">
               <div>
-                <span className="version-chip">O(1) 文件头尾完整性校验</span>
-                <h3 className="bento-title">坏页零容忍，定向补下与单章 PDF 导出</h3>
+                <span className="version-chip">离线下载与导出</span>
+                <h3 className="bento-title">下载防缺页，支持整章导出 PDF</h3>
                 <p className="bento-desc">
-                  下载与补下前即时探测临时文件，自动识破 HTTP 200 返回的 HTML/XML、含 BOM 多字节 JSON 与纯文本错误响应，并校验 JPEG / PNG / GIF / WebP 容器结构。已落盘缺页章节自动标红提示补下，导出 PDF 遇到任意损坏页即中止报错，杜绝静默少页。
+                  保存章节时会自动检查每张图片的完整度，遇到加载残缺或裂图立即拦截并提示一键补全；喜欢的章节还可以完整打包导出 PDF，方便收藏或传输给好友。
                 </p>
               </div>
-              <div className="check-matrix" aria-label="离线文件防呆拦截规则示例">
+              <div className="check-matrix" aria-label="离线保护体验示例">
                 <div className="check-cell">
-                  <span>正常 WebP / PNG / JPEG</span>
-                  <span className="status-tag">PASS · 可读</span>
+                  <span>常规高清漫画页</span>
+                  <span className="status-tag">清晰可读</span>
                 </div>
                 <div className="check-cell">
-                  <span>截断 JPEG / 缺尾 GIF</span>
-                  <span className="status-tag status-tag--warn">拦截 · 补下</span>
+                  <span>偶发裂图或加载不全</span>
+                  <span className="status-tag status-tag--warn">自动重下</span>
                 </div>
                 <div className="check-cell">
-                  <span>HTTP 200 HTML / JSON</span>
-                  <span className="status-tag status-tag--warn">切换备用源</span>
+                  <span>已下载章节缺页</span>
+                  <span className="status-tag status-tag--warn">一键补全</span>
                 </div>
                 <div className="check-cell">
-                  <span>历史续读状态解析</span>
-                  <span className="status-tag">优先本地完好</span>
+                  <span>无网络环境续读</span>
+                  <span className="status-tag">直读本地</span>
                 </div>
               </div>
             </div>
@@ -65,20 +65,26 @@ export function ResilienceBento() {
           >
             <div className="double-bezel-core bento-inner">
               <div>
-                <span className="version-chip">SQLite Schema v4 · WebDAV ZIP</span>
-                <h3 className="bento-title">带分集真实身份的跨设备原子同步</h3>
+                <span className="version-chip">WebDAV 云端备份</span>
+                <h3 className="bento-title">书架、收藏与追番进度跨设备同步</h3>
                 <p className="bento-desc">
-                  阅读记录、漫画收藏、单图收藏与携带真实线路/集 URL 的影视进度打包同步，导入采用事务回滚机制。即使上游站源互换线路或调整分集顺序，恢复后依旧精准续播原视频。
+                  阅读历史、漫画收藏夹、单图精选与追番播放点全部支持打包备份至你的 WebDAV 网盘，重装或换新设备一键恢复，原进度精准接上。
                 </p>
               </div>
-              <pre className="code-console">
-                <span className="tok-k">video_history</span> (schema v4){'\n'}
-                {'  '}line_name: <span className="tok-s">&quot;LineB_Explicit&quot;</span>
-                {'\n'}
-                {'  '}episode_url: <span className="tok-s">&quot;https://cdn.../2.m3u8&quot;</span>
-                {'\n'}
-                {'  '}episode_name_explicit: <span className="tok-k">1</span>
-              </pre>
+              <div className="sync-preview-list" aria-label="云同步内容示例">
+                <div className="sync-preview-row">
+                  <span>漫画书架与阅读进度</span>
+                  <span className="status-tag">已同步</span>
+                </div>
+                <div className="sync-preview-row">
+                  <span>单图收藏与分类标签</span>
+                  <span className="status-tag">已同步</span>
+                </div>
+                <div className="sync-preview-row">
+                  <span>追番历史与精准续播点</span>
+                  <span className="status-tag">已同步</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -94,10 +100,10 @@ export function ResilienceBento() {
           >
             <div className="double-bezel-core bento-inner">
               <div>
-                <span className="version-chip">DoH + Differential Probe</span>
-                <h3 className="bento-title">加密 DNS 与多节点自愈</h3>
+                <span className="version-chip">智能选线</span>
+                <h3 className="bento-title">加密解析与多线路自动切源</h3>
                 <p className="bento-desc">
-                  多 DoH 服务并行解析与污染 IP 剔除，配合差分封锁探测与端点健康度评分，主域名抖动或阻断时自动切向最优备用节点，无需频繁手工换源。
+                  自动测速并挑选稳定可用的线路与访问节点；遇到主线路拥堵或波动时无感切换至备用节点，免去频繁手动换地址的烦恼。
                 </p>
               </div>
             </div>
@@ -115,10 +121,10 @@ export function ResilienceBento() {
           >
             <div className="double-bezel-core bento-inner">
               <div>
-                <span className="version-chip">Privacy &amp; App Disguise</span>
-                <h3 className="bento-title">生物识别锁与无痕体验</h3>
+                <span className="version-chip">隐私保护</span>
+                <h3 className="bento-title">面容 / 密码锁与桌面伪装图标</h3>
                 <p className="bento-desc">
-                  支持应用级伪装图标与生物识别/密码保护；下载与缓存全部纳入统一容量配额与一键清理体系，日志导出自动脱敏密钥与令牌。
+                  支持 Face ID / Touch ID 应用锁以及多种桌面伪装图标；缓存空间一目了然，随时一键释放存储空间。
                 </p>
               </div>
             </div>

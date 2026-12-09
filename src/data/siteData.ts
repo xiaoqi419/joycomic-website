@@ -16,11 +16,11 @@ export const HERO_STAGES: HeroStage[] = [
     key: 'home',
     tabLabel: '多源首页',
     src: '/mockups/home-light.jpg',
-    alt: 'JoyComic 2.0 iOS 液态玻璃首页实机预览',
+    alt: 'JoyComic 2.0 iOS 液态玻璃首页预览',
     orientation: 'portrait',
-    title: '01 · Liquid Glass 多源聚合首页',
-    sub: '实时域名测速、多源书架与底部悬浮胶囊导航',
-    tag: 'iOS 2.0 UI',
+    title: '01 · 焕新液态玻璃首页',
+    sub: '多源精选书架、热门榜单与底部悬浮胶囊导航',
+    tag: '全新 2.0',
   },
   {
     key: 'detail',
@@ -28,29 +28,29 @@ export const HERO_STAGES: HeroStage[] = [
     src: '/mockups/detail-light.jpg',
     alt: 'JoyComic 2.0 漫画详情页与章节选集展示',
     orientation: 'portrait',
-    title: '02 · 跨源详情与极速续读直达',
-    sub: '清晰展示元数据、最近更新章节与智能本地离线回退',
-    tag: 'Detail HUD',
+    title: '02 · 作品详情与极速续读',
+    sub: '完整简介、最近更新章节与断点位置一键直达',
+    tag: '作品详情',
   },
   {
     key: 'reader',
-    tabLabel: 'ReaderV2',
+    tabLabel: '沉浸阅读',
     src: '/mockups/reader-dark.jpg',
-    alt: 'JoyComic 2.0 ReaderV2 深色悬浮阅读控制栏展示',
+    alt: 'JoyComic 2.0 沉浸阅读悬浮控制栏展示',
     orientation: 'portrait',
-    title: '03 · ReaderV2 沉浸阅读内核',
-    sub: '条漫 / 日漫 / 双页自由切换，支持单图精准收藏与亮度调节',
-    tag: 'ReaderV2',
+    title: '03 · 沉浸式漫画阅读器',
+    sub: '条漫、日漫与双页模式随心切换，单页原图也能精准收藏',
+    tag: '沉浸阅读',
   },
   {
     key: 'video',
-    tabLabel: '影视硬解',
+    tabLabel: '高清追番',
     src: '/mockups/video-landscape.jpg',
-    alt: 'JoyComic 2.0 横屏高清 HLS 视频播放器展示',
+    alt: 'JoyComic 2.0 横屏高清动漫播放器展示',
     orientation: 'landscape',
-    title: '04 · MediaKit 硬件加速影视播放',
-    sub: '1080P 多清晰度无缝切换、线路容灾与精确分集续播',
-    tag: 'MediaKit HLS',
+    title: '04 · 原生高清动漫追番',
+    sub: '1080P 清晰度自由切换、多线路流畅直放与无缝续播',
+    tag: '高清影视',
   },
 ];
 
@@ -63,12 +63,9 @@ export type SourceKey =
   | 'nhentai'
   | 'rule';
 
-export interface CodeTokenLine {
-  kind: 'comment' | 'kv' | 'raw';
-  comment?: string;
-  key?: string;
-  value?: string;
-  raw?: string;
+export interface SourceHighlight {
+  label: string;
+  value: string;
 }
 
 export interface SourceSpec {
@@ -80,122 +77,113 @@ export interface SourceSpec {
   desc: string;
   proto: string;
   caps: string[];
-  codeLines: CodeTokenLine[];
+  highlights: SourceHighlight[];
 }
 
 export const SOURCE_SPECS: SourceSpec[] = [
   {
     key: 'picacg',
-    railName: '哔咔漫画 + 影视',
-    railKey: 'key: picacg',
+    railName: '哔咔漫画 + 动漫',
+    railKey: '漫画 + 动漫',
     badge: '漫 + 影',
-    title: '哔咔漫画 + 哔咔动漫源',
-    desc: '集成 HMAC-SHA256 签名鉴权、三分支图床自动择优、DoH 域名自愈以及 MacCMS v10 多线路影视解析，支持真实集名精准匹配与失效自动换线。',
-    proto: 'Native + MacCMS v10',
-    caps: ['HMAC 签名握手', '三路 CDN 测速容灾', 'MacCMS 影视直放', '同名集匹配切线'],
-    codeLines: [
-      { kind: 'comment', comment: '// ComicSourceAdapter + MacCMS 三级协议运行示例' },
-      { kind: 'raw', raw: 'adapter: "picacg" | auth: "HMAC-SHA256"' },
-      { kind: 'kv', key: 'endpoints', value: '["picaapi.go2778.com", "DoH 4-node failover"]' },
-      { kind: 'kv', key: 'video_lines', value: '"playFrom.split(\'$$$\') -> hasExplicitName guard"' },
+    title: '哔咔漫画 + 哔咔动漫',
+    desc: '同时覆盖海量漫画连载与热门番剧视频，内置多条高速图床与视频路线，高峰期自动优选最快节点，追漫看番一个入口搞定。',
+    proto: '内置主源',
+    caps: ['漫画动漫双通道', '多线路智能择优', '同名分集精准匹配', '断线自动换线'],
+    highlights: [
+      { label: '内容覆盖', value: '全站漫画连载与动漫影视资源' },
+      { label: '核心体验', value: '自动优选流畅线路，加载更稳' },
+      { label: '贴心细节', value: '换线继续播放当前一集，不串集' },
     ],
   },
   {
     key: 'jm',
     railName: '禁漫天堂 (JM)',
-    railKey: 'key: jm',
+    railKey: '热门双栖',
     badge: '漫 + 影',
-    title: '禁漫天堂 (JM) 漫画与视频',
-    desc: '内置 220987 动态密钥解密与禁漫竖条切割图自动重组还原管线，兼容禁漫视频提取与 TLS 白名单校验，WebView 仅作最终兜底。',
-    proto: 'JM API + De-scrambler',
-    caps: ['切割图自动重组', '10+ 内置自愈域名', '视频 HLS 直放提取', '图床独立健康评分'],
-    codeLines: [
-      { kind: 'comment', comment: '// JmSourceAdapter + Image Descrambler' },
-      { kind: 'raw', raw: 'adapter: "jm" | scramble: "deterministic-block-restore"' },
-      { kind: 'kv', key: 'bootstrap', value: '"EncryptedBootstrapDiscovery (AES-256-ECB)"' },
-      { kind: 'kv', key: 'video', value: '"jmVideoDetailToUnified -> token signature refresh"' },
+    title: '禁漫天堂 (JM) 漫画与动漫',
+    desc: '全面适配最新漫画目录与视频板块，打开即自动还原完整画幅，内置多组备用入口自动切换，省去反复找地址的麻烦。',
+    proto: '多线路支持',
+    caps: ['竖图自动完整还原', '多入口自动切换', '原画级高清视频', '收藏记录跨端同步'],
+    highlights: [
+      { label: '内容覆盖', value: '全站热门本子、每周新作与影视' },
+      { label: '核心体验', value: '原图无损显示，清晰细腻不裁切' },
+      { label: '贴心细节', value: '视频原画直放，拖动进度不卡顿' },
     ],
   },
   {
     key: 'eh',
     railName: 'E-Hentai / ExHentai',
-    railKey: 'key: eh',
+    railKey: '海量画廊',
     badge: '画廊',
     title: 'E-Hentai / ExHentai 表里站画廊',
-    desc: '直接解析热门、最新、TopList 排行榜与全部画廊分类，支持 Cookie / ExHentai 里站访问与渐进式分页加载。',
-    proto: 'EhNetwork Adapter',
-    caps: ['热门与分类全量映射', 'ExHentai Cookie 鉴权', '标签高速检索', '原图按需加载'],
-    codeLines: [
-      { kind: 'comment', comment: '// EhSourceAdapter built-in categories' },
-      { kind: 'raw', raw: 'adapter: "eh" | categories: ["/popular", "/doujinshi", "/toplist.php?tl=15"]' },
-      { kind: 'kv', key: 'session', value: '"ipb_member_id + ipb_pass_hash cookie jar"' },
+    desc: '直观浏览热门、最新上传与全站排行榜单，支持登录个人账号开启里站画廊，配合精细标签搜索迅速找到心仪作品。',
+    proto: '表里站画廊',
+    caps: ['热门与榜单直达', '支持个人里站通行', '标签快速检索', '高清大图顺滑加载'],
+    highlights: [
+      { label: '内容覆盖', value: '热门榜单、分类浏览与全量画廊' },
+      { label: '核心体验', value: '一键登录即可畅享完整里站内容' },
+      { label: '贴心细节', value: '支持超清大图按需载入，节省流量' },
     ],
   },
   {
     key: 'hitomi',
     railName: 'Hitomi.la',
-    railKey: 'key: hitomi',
-    badge: 'Nozomi',
-    title: 'Hitomi.la 极速二进制索引源',
-    desc: '支持 Nozomi 高速二进制索引读取与中文/日文/英文全站排行，配合前端哈希子域名散列实现极速拉图。',
-    proto: 'Hitomi Nozomi Protocol',
-    caps: ['Nozomi 紧凑索引', '多语言分流目录', '画师/同人精细分类', '无损高清大图'],
-    codeLines: [
-      { kind: 'comment', comment: '// HitomiSourceAdapter' },
-      { kind: 'raw', raw: 'adapter: "hitomi" | index: "index-chinese.nozomi"' },
-      { kind: 'kv', key: 'cdn_hash', value: '"gg.js subdomain routing + WebP direct"' },
+    railKey: '高速图库',
+    badge: '极速图库',
+    title: 'Hitomi.la 极速高清图库',
+    desc: '支持中文、日文与英文多语种作品筛选，图库打开即读、翻页响应迅速，配合智能预加载让高清长篇一气呵成。',
+    proto: '极速图库',
+    caps: ['多语言精确分流', '翻页秒开顺滑', '画师与系列归档', '高清原图直出'],
+    highlights: [
+      { label: '内容覆盖', value: '中文、日文、英文多语种高清图库' },
+      { label: '核心体验', value: '提前预加载下一页，翻阅零等待' },
+      { label: '贴心细节', value: '按画师与系列快速跳转同系列作品' },
     ],
   },
   {
     key: 'htmanga',
     railName: '绅士漫画',
-    railKey: 'key: htmanga',
+    railKey: '同人单行本',
     badge: '同人',
-    title: '绅士漫画同人归档源',
-    desc: '针对繁体/简体同人单行本优化，兼容详情目录快速抓图与稳定离线章节保存。',
-    proto: 'HTManga Adapter',
-    caps: ['同人最新更新流', '极简章节分页读取', '全本地离线归档', '支持 PDF 一键分享'],
-    codeLines: [
-      { kind: 'comment', comment: '// HtmangaSourceAdapter' },
-      { kind: 'raw', raw: 'adapter: "htmanga" | pages: "chapter img gallery prefetch"' },
-      { kind: 'kv', key: 'offline', value: '"O(1) container verify + PDF export ready"' },
+    title: '绅士漫画同人归档',
+    desc: '专为喜爱同人志与汉化单行本的读者优化，章节加载清爽快速，支持离线下载保存与一键生成 PDF 文档分享。',
+    proto: '同人归档',
+    caps: ['汉化单行本精选', '全本离线缓存', '整章导出 PDF', '阅读进度自动记住'],
+    highlights: [
+      { label: '内容覆盖', value: '同人汉化本与单行本持续更新' },
+      { label: '核心体验', value: '章节目录一目了然，点开即读' },
+      { label: '贴心细节', value: '支持完整保存本地或导出 PDF 收藏' },
     ],
   },
   {
     key: 'nhentai',
     railName: 'nHentai',
-    railKey: 'key: nhentai',
-    badge: '索引',
-    title: 'nHentai 多维度排行源',
-    desc: '集成每日/每周/每月热门榜单与标签过滤能力，并与全部源共用同一套搜索、收藏夹及历史追踪体系。',
-    proto: 'nHentai Adapter',
-    caps: ['周/月热门排行', '标签高精度筛选', '共用统一 ReaderV2', 'WebDAV 跨端同步'],
-    codeLines: [
-      { kind: 'comment', comment: '// NhentaiSourceAdapter' },
-      { kind: 'raw', raw: 'adapter: "nhentai" | feed: "/search/?q=&sort=popular-week"' },
-      { kind: 'kv', key: 'reader', value: '"ReaderV2 unified scheduler + cache"' },
+    railKey: '热门榜单',
+    badge: '榜单',
+    title: 'nHentai 多维度热门榜单',
+    desc: '整合每日、每周与当月热门排行榜，支持多标签组合筛选，与其余所有源共用同一套书架收藏与历史记录。',
+    proto: '多维排行',
+    caps: ['日 / 周 / 月热门榜', '多标签自由组合', '全源统一收藏夹', '历史记录随时续读'],
+    highlights: [
+      { label: '内容覆盖', value: '全球热门排行榜与细分标签目录' },
+      { label: '核心体验', value: '多源共用统一阅读器，操作一致' },
+      { label: '贴心细节', value: '阅读历史与收藏可随备份跨机同步' },
     ],
   },
   {
     key: 'rule',
-    railName: '自定义规则引擎',
-    railKey: 'Declarative JSON',
+    railName: '自定义规则扩展',
+    railKey: '自由扩展源',
     badge: '可扩展',
-    title: '声明式 JSON 规则扩展引擎',
-    desc: '通过 DeclarativeRuleSourceAdapter 导入任意第三方站点配置 JSON，即可声明主页区块、搜索接口、章节路径与自定义请求头，无限拓展 JoyComic 内容版图。',
-    proto: 'ComicSourceRule v1',
-    caps: ['零编译扩展新站源', '声明式字段提取映射', '自定义 Headers/Mirror', '自动融入全局搜索'],
-    codeLines: [
-      { kind: 'comment', comment: '// Declarative JSON Rule Spec' },
-      { kind: 'raw', raw: '{' },
-      { kind: 'kv', key: '  "key"', value: '"custom_manga_hub",' },
-      {
-        kind: 'kv',
-        key: '  "endpoints"',
-        value: '{ "home": "/api/v1/feed?page={{page}}", "search": "/api/v1/search?q={{query}}" },',
-      },
-      { kind: 'kv', key: '  "headers"', value: '{ "Referer": "https://hub.example/" }' },
-      { kind: 'raw', raw: '}' },
+    title: '自定义源扩展支持',
+    desc: '除了内置的 6 大主流站点，还支持一键导入扩展配置文件，把你常用的小众漫画站也接入 JoyComic，在同一套优雅界面里统一追更。',
+    proto: '自由扩展',
+    caps: ['一键导入扩展源', '融入全局聚合搜索', '共享原生阅读器', '书架收藏统一管理'],
+    highlights: [
+      { label: '内容覆盖', value: '自由接入喜爱的第三方漫画站点' },
+      { label: '核心体验', value: '无需等待版本更新，导入即刻可用' },
+      { label: '贴心细节', value: '一样享受流畅预载、收藏与云同步' },
     ],
   },
 ];
@@ -214,8 +202,8 @@ export const MEDIA_FEATURES: MediaFeatureItem[] = [
   {
     id: 'scheduler',
     icon: 'reader',
-    title: 'ReaderV2 调度器与首帧解码熔断',
-    desc: '预载严格纳入内存预算上限；若主图返回损坏数据或首帧解码失败，在途身份不丢失、立即清理缓存并顺延备用 CDN；退出与取消加载绝不误删已有完好磁盘缓存。',
+    title: '智能预载，翻页跟手不卡顿',
+    desc: '阅读时自动在后台准备好接下来几页画面，网络偶发抖动也会自动重试，彻底告别看一半卡在空白加载转圈的扫兴体验。',
     revealDelayMs: 40,
     entryStart: '0%',
     entryEnd: '28%',
@@ -223,8 +211,8 @@ export const MEDIA_FEATURES: MediaFeatureItem[] = [
   {
     id: 'modes',
     icon: 'spark',
-    title: '三模式精读：条漫 · 日漫 · 双页跨屏',
-    desc: '竖向长图依据真实滚动边界判定翻章；双页模式下按单页原索引精准收藏与查询；手势双击缩放与工具栏悬浮锁一应俱全。',
+    title: '条漫、日漫、双页，顺手切换',
+    desc: '长图条漫上下顺滑不误触，翻页日漫左右方向自由设定；平板或横屏支持双页对开模式，单张喜爱画面也能精准点击收藏。',
     revealDelayMs: 120,
     entryStart: '4%',
     entryEnd: '34%',
@@ -232,8 +220,8 @@ export const MEDIA_FEATURES: MediaFeatureItem[] = [
   {
     id: 'mediakit',
     icon: 'play',
-    title: 'MediaKit 硬件直放 & 智能切线',
-    desc: '全屏切换复用同一播放器实例零重置；切换 1080P/自动清晰度与异步校验换线期间实时锚定当前秒数，自动故障切换优先匹配真实集名、无名集弹窗由用户定夺。',
+    title: '高清直放，切集全屏不丢进度',
+    desc: '支持 1080P 与多画质无缝切换，进入全屏、调节清晰度或线路自动重连后都会准确停在原秒数继续播放，追番轻松省心。',
     revealDelayMs: 200,
     entryStart: '8%',
     entryEnd: '40%',
@@ -252,28 +240,28 @@ export interface LedgerEntry {
 
 export const RELEASE_LEDGER: LedgerEntry[] = [
   {
-    tag: 'VERSION 2.0.0+4',
-    title: 'Liquid Glass 语义设计系统重构',
-    desc: '双模式 #F9F9FB / #090A0C 原生语义令牌、#C93033 品牌朱红、悬浮毛玻璃导航栏与统一安全区适配。',
-    metric: 'iOS Universal IPA',
+    tag: '全新视觉',
+    title: '2.0 液态玻璃界面重塑',
+    desc: '全新浅色与深色双主题、精致悬浮胶囊导航栏与灵动过渡动效，观感贴合 iOS 原生设计质感。',
+    metric: '2.0.0 正式版',
     revealDelayMs: 0,
     entryStart: '0%',
     entryEnd: '26%',
   },
   {
-    tag: 'MULTI-SOURCE',
-    title: '6 大内置漫画源 + 声明式 JSON 规则 + 双源影视',
-    desc: 'PicACG、JM、E-Hentai、Hitomi.la、绅士漫画、nHentai 与自定义扩展源同一阅读底座，同步支持 MacCMS v10 影视。',
-    metric: 'Adapter v2',
+    tag: '内容扩展',
+    title: '6 大主流漫画源 + 高清动漫 + 自定义扩展',
+    desc: '覆盖哔咔、禁漫、E-Hentai、Hitomi、绅士漫画、nHentai 与扩展站点，看漫追番一站聚齐。',
+    metric: '多源一应俱全',
     revealDelayMs: 90,
     entryStart: '4%',
     entryEnd: '30%',
   },
   {
-    tag: 'RELIABILITY',
-    title: '视频切线 / 首帧容错 / 离线防呆全链路加固',
-    desc: '彻底解决全屏重置进度、错集匹配、HTML/JSON/纯文本假图、坏图重拉无清缓存与预载超限内存驻留问题。',
-    metric: '152 专项回归通过',
+    tag: '细节打磨',
+    title: '翻页、看番、离线体验全面提速',
+    desc: '重写阅读调度与播放体验，重点解决裂图卡死、离线缺页、切线重播与跨设备同步烦恼。',
+    metric: '稳健流畅',
     revealDelayMs: 180,
     entryStart: '8%',
     entryEnd: '34%',

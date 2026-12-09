@@ -42,11 +42,11 @@ export function MediaLabSection() {
           <div className="reveal-on-scroll">
             <span className="eyebrow">
               <span className="eyebrow-dot" />
-              READERV2 &amp; MEDIAKIT VIDEO
+              漫影双栖
             </span>
             <h2 className="section-title">读漫看番，同等流畅精准。</h2>
             <p className="section-lead" style={{ marginBottom: 32 }}>
-              从 2.0 开始彻底重写图片加载队列与视频播放器内核，消灭切集串进度、坏图反复重试不清理与长图误切章等顽疾。
+              2.0 全面焕新了漫画翻页调度与高清视频播放器，把每一次滑动、双击缩放、切集和换线都打磨得顺手自然。
             </p>
 
             <ul className="feature-list">
@@ -77,7 +77,7 @@ export function MediaLabSection() {
           <div className="double-bezel reveal-on-scroll">
             <div className="double-bezel-core media-lab-frame">
               <div className="media-lab-controls">
-                <div className="seg-group" aria-label="双引擎体验模式切换">
+                <div className="seg-group" aria-label="双模式预览切换">
                   <button
                     type="button"
                     className="seg-btn"
@@ -85,7 +85,7 @@ export function MediaLabSection() {
                     aria-pressed={mode === 'reader'}
                     onClick={() => switchMode('reader')}
                   >
-                    ReaderV2 内核
+                    沉浸阅读
                   </button>
                   <button
                     type="button"
@@ -94,11 +94,11 @@ export function MediaLabSection() {
                     aria-pressed={mode === 'video'}
                     onClick={() => switchMode('video')}
                   >
-                    MediaKit 影视
+                    高清追番
                   </button>
                 </div>
                 <span className="version-chip" id="lab-chip">
-                  {isReader ? '条漫 · 首帧已校验' : '1080P HLS · 线路 B 直放'}
+                  {isReader ? '条漫模式 · 流畅预载' : '1080P 高清 · 流畅直放'}
                 </span>
               </div>
 
@@ -108,20 +108,20 @@ export function MediaLabSection() {
                     id="lab-preview-img"
                     className={isSwapping ? 'is-swapping' : undefined}
                     src={isReader ? '/mockups/reader-dark.jpg' : '/mockups/video-landscape.jpg'}
-                    alt={isReader ? 'JoyComic ReaderV2 悬浮控栏展示' : 'JoyComic MediaKit 高清播放器展示'}
+                    alt={isReader ? 'JoyComic 沉浸阅读悬浮控制栏展示' : 'JoyComic 横屏高清动漫播放器展示'}
                   />
                 </div>
                 <div className="telemetry-bar" id="lab-telemetry">
                   <span className="telemetry-status-item">
                     <span className="telemetry-live-dot" aria-hidden="true" />
                     <span>
-                      {isReader ? '调度状态: ' : '播放器内核: '}
-                      <strong>{isReader ? '3 页窗口预载命中' : 'MediaKit 硬件解码复用'}</strong>
+                      {isReader ? '预载状态: ' : '播放状态: '}
+                      <strong>{isReader ? '后续页面已就绪' : '1080P 高清硬解直放'}</strong>
                     </span>
                   </span>
                   <span>
-                    {isReader ? '缓存策略: ' : '续播精度: '}
-                    <strong>{isReader ? '内存有界 / 坏图自逐' : '线路换序 / 切清晰度零丢失'}</strong>
+                    {isReader ? '阅读保障: ' : '续播保障: '}
+                    <strong>{isReader ? '异常图自动重拉' : '换线 / 切清晰度不丢进度'}</strong>
                   </span>
                 </div>
               </div>

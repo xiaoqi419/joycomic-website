@@ -7,10 +7,10 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { href: '#sources', label: '多源引擎', mobileLabel: '多源引擎架构' },
-  { href: '#media', label: '阅读与影视', mobileLabel: 'ReaderV2 与影视' },
-  { href: '#resilience', label: '离线与同步', mobileLabel: '离线资产与同步' },
-  { href: '#release', label: '2.0 架构清单', mobileLabel: '2.0 发布清单' },
+  { href: '#sources', label: '多源聚合', mobileLabel: '多源聚合站点' },
+  { href: '#media', label: '阅读与追番', mobileLabel: '漫影双栖体验' },
+  { href: '#resilience', label: '离线与同步', mobileLabel: '离线下载与云同步' },
+  { href: '#release', label: '2.0 亮点', mobileLabel: '2.0 全新亮点' },
 ];
 
 export function Navbar({ onToggleTheme, onOpenDownload }: NavbarProps) {
@@ -53,7 +53,7 @@ export function Navbar({ onToggleTheme, onOpenDownload }: NavbarProps) {
             </button>
 
             <button type="button" className="btn-island" onClick={onOpenDownload}>
-              <span>获取 2.0 IPA</span>
+              <span>获取 2.0</span>
               <span className="btn-island-circle" aria-hidden="true">
                 <ArrowUpRight size={14} strokeWidth={1.9} />
               </span>
@@ -96,7 +96,7 @@ export function Navbar({ onToggleTheme, onOpenDownload }: NavbarProps) {
             onOpenDownload();
           }}
         >
-          获取 iOS 2.0.0
+          下载 JoyComic 2.0
         </button>
       </div>
     </>

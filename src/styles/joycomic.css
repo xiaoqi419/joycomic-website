@@ -1116,23 +1116,51 @@ main, header, footer {
   box-shadow: inset 0 0 0 1px var(--hairline);
 }
 
-.code-console {
-  color-scheme: dark;
-  background: #0D0F14;
-  color: #E6EAF2;
-  border-radius: 18px;
-  padding: 18px 20px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.65;
-  overflow-x: auto;
-  margin: 0;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+.source-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.tok-k { color: #FF8385; }
-.tok-s { color: #8DE0B4; }
-.tok-c { color: #8A93A5; }
+.source-highlight-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--surface-muted);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.source-highlight-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.source-highlight-value {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.sync-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sync-preview-row {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-muted);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
 
 /* Chapter 2: Editorial Split — ReaderV2 & Native Cinema */
 .split-grid {
@@ -1662,7 +1690,8 @@ dialog::backdrop {
     grid-column: span 12;
   }
 
-  .check-matrix {
+  .check-matrix,
+  .source-highlights {
     grid-template-columns: minmax(0, 1fr);
   }
 

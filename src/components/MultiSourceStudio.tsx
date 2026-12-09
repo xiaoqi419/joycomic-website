@@ -1,4 +1,4 @@
-import { Fragment, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { SOURCE_SPECS, type SourceKey } from '../data/siteData';
 
 export function MultiSourceStudio() {
@@ -25,18 +25,18 @@ export function MultiSourceStudio() {
         <div className="section-header reveal-on-scroll">
           <span className="eyebrow">
             <span className="eyebrow-dot" />
-            MULTI-SOURCE PLATFORM
+            多源聚合
           </span>
-          <h2 className="section-title">不只是双源，而是完整的扩展阅读枢纽。</h2>
+          <h2 className="section-title">不只是双源，更是随心拓展的阅读枢纽。</h2>
           <p className="section-lead">
-            通过统一的源适配器协议与声明式 JSON 规则引擎，内置六大主流漫画源与双引擎高清影视管线在同一套搜索、收藏与离线体系中无缝协作。
+            内置六大热门漫画与影视站点，并支持自由扩展更多站源。无论你习惯看哪一家，都能在同一套搜索、收藏与离线书架里顺畅使用。
           </p>
         </div>
 
         <div className="double-bezel reveal-on-scroll">
           <div className="double-bezel-core source-studio-core">
-            <div className="source-rail" role="tablist" aria-label="内置与扩展源选择">
-              <div className="source-rail-label">核心内置适配器</div>
+            <div className="source-rail" role="tablist" aria-label="支持站点与扩展">
+              <div className="source-rail-label">支持站点与扩展</div>
               {SOURCE_SPECS.map((spec) => (
                 <button
                   key={spec.key}
@@ -85,22 +85,14 @@ export function MultiSourceStudio() {
                 </div>
               </div>
 
-              <pre className="code-console" id="src-code">
-                {activeSpec.codeLines.map((line, i) => (
-                  <Fragment key={i}>
-                    {i > 0 && '\n'}
-                    {line.kind === 'comment' && <span className="tok-c">{line.comment}</span>}
-                    {line.kind === 'kv' && (
-                      <>
-                        <span className="tok-k">{line.key}</span>
-                        {': '}
-                        <span className="tok-s">{line.value}</span>
-                      </>
-                    )}
-                    {line.kind === 'raw' && line.raw}
-                  </Fragment>
+              <div className="source-highlights" aria-label="站点特性亮点">
+                {activeSpec.highlights.map((item) => (
+                  <div key={item.label} className="source-highlight-card">
+                    <span className="source-highlight-label">{item.label}</span>
+                    <span className="source-highlight-value">{item.value}</span>
+                  </div>
                 ))}
-              </pre>
+              </div>
             </div>
           </div>
         </div>

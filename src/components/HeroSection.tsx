@@ -150,7 +150,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
           <div>
             <span className="eyebrow hero-eyebrow">
               <span className="eyebrow-dot" aria-hidden="true" />
-              JOYCOMIC 2.0 · BUILD 4 · iOS
+              JOYCOMIC 2.0 · 全新升级 · iOS
             </span>
             <h1 className="hero-title">
               <span className="hero-line-clip">
@@ -163,8 +163,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
               </span>
             </h1>
             <p className="hero-subtitle">
-              全新重构的 iOS 原生多源漫画与高清动漫客户端。内置 6 大核心漫画适配源、可热插拔声明式
-              JSON 规则引擎、ReaderV2 调度内核与 MediaKit 原生直放播放器。
+              为 iPhone 与 iPad 焕新打造的多源漫画与高清追番客户端。集结 6 大主流站点与自定义扩展，让你在一个优雅流畅的 App 里，随心看漫、追番、离线珍藏。
             </p>
             <div className="hero-cta-row">
               <button
@@ -174,27 +173,27 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
                 onPointerMove={handleCtaPointerMove}
                 onPointerLeave={handleCtaPointerLeave}
               >
-                <span>下载 JoyComic 2.0 IPA</span>
+                <span>下载 JoyComic 2.0</span>
                 <span className="btn-island-circle" aria-hidden="true">
                   <ArrowUpRight size={16} strokeWidth={1.9} />
                 </span>
               </button>
               <a className="btn-island btn-island--ghost" href="#sources">
-                探索多源能力
+                探索多源体验
               </a>
             </div>
             <div className="hero-meta-strip">
               <div className="hero-meta-item">
-                <span className="hero-meta-num">6+ 规则扩展</span>
-                <span className="hero-meta-label">内置多源漫画与自定义规则</span>
+                <span className="hero-meta-num">6+ 漫画源</span>
+                <span className="hero-meta-label">内置主流站点与自由扩展</span>
               </div>
               <div className="hero-meta-item">
-                <span className="hero-meta-num">MacCMS + JM</span>
-                <span className="hero-meta-label">多线路 HLS 原生硬解影视</span>
+                <span className="hero-meta-num">漫影一体</span>
+                <span className="hero-meta-label">条漫日漫与 1080P 高清追番</span>
               </div>
               <div className="hero-meta-item">
-                <span className="hero-meta-num">Schema v4</span>
-                <span className="hero-meta-label">WebDAV 原子备份与 DoH 容灾</span>
+                <span className="hero-meta-num">云端同步</span>
+                <span className="hero-meta-label">书架进度与单图收藏跨机还原</span>
               </div>
             </div>
           </div>
