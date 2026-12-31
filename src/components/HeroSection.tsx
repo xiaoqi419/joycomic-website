@@ -1,262 +1,117 @@
-import { useEffect, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { HERO_STAGES, type HeroStage, type StageKey } from '../data/siteData';
+import { useState } from 'react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import {
+  APP_VERSION,
+  GITHUB_URL,
+  HERO_SHOWCASE,
+  type HeroViewKey,
+} from '../data/siteData';
 
 interface HeroSectionProps {
   onOpenDownload: () => void;
 }
 
 export function HeroSection({ onOpenDownload }: HeroSectionProps) {
-  const [activeKey, setActiveKey] = useState<StageKey>('home');
-  const [displayedStage, setDisplayedStage] = useState<HeroStage>(HERO_STAGES[0]);
-  const [isSwapping, setIsSwapping] = useState(false);
-
-  const frameRef = useRef<HTMLDivElement>(null);
-  const pedestalRef = useRef<HTMLDivElement>(null);
-  const pillRef = useRef<HTMLSpanElement>(null);
-  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const swapTimerRef = useRef<number | null>(null);
-  const tiltRafRef = useRef<number | null>(null);
-  const tiltStateRef = useRef({ targetX: 0, targetY: 0, curX: 0, curY: 0, glareX: 50, glareY: 28 });
-
-  const currentStage = HERO_STAGES.find((s) => s.key === activeKey) ?? HERO_STAGES[0];
-
-  const positionPill = (key: StageKey) => {
-    const pill = pillRef.current;
-    const targetTab = tabRefs.current[key];
-    if (!pill || !targetTab) return;
-    pill.style.setProperty('--pill-x', `${targetTab.offsetLeft}px`);
-    pill.style.setProperty('--pill-w', `${targetTab.offsetWidth}px`);
-    pill.classList.add('is-ready');
-  };
-
-  useEffect(() => {
-    positionPill(activeKey);
-    let cancelled = false;
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        if (!cancelled) positionPill(activeKey);
-      });
-    }
-    const onResize = () => positionPill(activeKey);
-    window.addEventListener('resize', onResize);
-    return () => {
-      cancelled = true;
-      window.removeEventListener('resize', onResize);
-    };
-  }, [activeKey]);
-
-  useEffect(() => {
-    return () => {
-      if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
-      if (tiltRafRef.current !== null) cancelAnimationFrame(tiltRafRef.current);
-    };
-  }, []);
-
-  const handleStageSelect = (stage: HeroStage) => {
-    if (stage.key === activeKey) {
-      positionPill(stage.key);
-      return;
-    }
-    setActiveKey(stage.key);
-    tabRefs.current[stage.key]?.scrollIntoView({
-      behavior: 'smooth',
-      inline: 'nearest',
-      block: 'nearest',
-    });
-
-    if (swapTimerRef.current !== null) window.clearTimeout(swapTimerRef.current);
-    setIsSwapping(true);
-    swapTimerRef.current = window.setTimeout(() => {
-      setDisplayedStage(stage);
-      requestAnimationFrame(() => setIsSwapping(false));
-    }, 150);
-  };
-
-  const startTiltLoop = () => {
-    if (tiltRafRef.current !== null) return;
-    const tick = () => {
-      const frame = frameRef.current;
-      if (!frame) {
-        tiltRafRef.current = null;
-        return;
-      }
-      const st = tiltStateRef.current;
-      st.curX += (st.targetX - st.curX) * 0.14;
-      st.curY += (st.targetY - st.curY) * 0.14;
-      frame.style.setProperty('--tilt-x', `${st.curX.toFixed(2)}deg`);
-      frame.style.setProperty('--tilt-y', `${st.curY.toFixed(2)}deg`);
-      frame.style.setProperty('--glare-x', `${st.glareX.toFixed(1)}%`);
-      frame.style.setProperty('--glare-y', `${st.glareY.toFixed(1)}%`);
-
-      if (Math.abs(st.targetX - st.curX) > 0.02 || Math.abs(st.targetY - st.curY) > 0.02) {
-        tiltRafRef.current = requestAnimationFrame(tick);
-      } else {
-        tiltRafRef.current = null;
-      }
-    };
-    tiltRafRef.current = requestAnimationFrame(tick);
-  };
-
-  const handlePedestalMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (
-      !window.matchMedia('(pointer: fine)').matches ||
-      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
-    ) {
-      return;
-    }
-    const rect = pedestalRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    tiltStateRef.current.targetX = -ny * 7.5;
-    tiltStateRef.current.targetY = nx * 9.5;
-    tiltStateRef.current.glareX = ((e.clientX - rect.left) / rect.width) * 100;
-    tiltStateRef.current.glareY = ((e.clientY - rect.top) / rect.height) * 100;
-    startTiltLoop();
-  };
-
-  const handlePedestalLeave = () => {
-    tiltStateRef.current.targetX = 0;
-    tiltStateRef.current.targetY = 0;
-    startTiltLoop();
-  };
-
-  const handleCtaPointerMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
-    if (
-      !window.matchMedia('(pointer: fine)').matches ||
-      !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
-    ) {
-      return;
-    }
-    const btn = e.currentTarget;
-    const rect = btn.getBoundingClientRect();
-    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
-    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
-    btn.style.setProperty('--mag-x', `${Math.max(-10, Math.min(10, dx)).toFixed(1)}px`);
-    btn.style.setProperty('--mag-y', `${Math.max(-6, Math.min(6, dy)).toFixed(1)}px`);
-  };
-
-  const handleCtaPointerLeave = (e: ReactPointerEvent<HTMLButtonElement>) => {
-    e.currentTarget.style.setProperty('--mag-x', '0px');
-    e.currentTarget.style.setProperty('--mag-y', '0px');
-  };
+  const [activeKey, setActiveKey] = useState<HeroViewKey>('home');
+  const activeItem =
+    HERO_SHOWCASE.find((item) => item.key === activeKey) ?? HERO_SHOWCASE[0];
 
   return (
-    <section className="hero-section">
-      <div className="site-container">
-        <div className="hero-grid">
-          <div>
-            <span className="eyebrow hero-eyebrow">
-              <span className="eyebrow-dot" aria-hidden="true" />
-              JOYCOMIC 2.1 · iOS &amp; ANDROID
-            </span>
-            <h1 className="hero-title">
-              <span className="hero-line-clip">
-                <span>多源聚流，</span>
-              </span>
-              <span className="hero-line-clip">
-                <span>
-                  <em>一境尽览。</em>
-                </span>
-              </span>
-            </h1>
-            <p className="hero-subtitle">
-              为 iOS 与 Android 双端焕新打造的多源漫画与高清追番客户端。集结 6 大主流站点与自定义扩展，让你在手机与平板上随心看漫、追番、离线珍藏。
-            </p>
-            <div className="hero-cta-row">
-              <button
-                type="button"
-                className="btn-island btn-island--hero"
-                onClick={onOpenDownload}
-                onPointerMove={handleCtaPointerMove}
-                onPointerLeave={handleCtaPointerLeave}
-              >
-                <span>下载 JoyComic 2.1</span>
-                <span className="btn-island-circle" aria-hidden="true">
-                  <ArrowUpRight size={16} strokeWidth={1.9} />
-                </span>
-              </button>
-              <a className="btn-island btn-island--ghost" href="#sources">
-                探索多源体验
-              </a>
-            </div>
-            <div className="hero-meta-strip">
-              <div className="hero-meta-item">
-                <span className="hero-meta-num">6+ 漫画源</span>
-                <span className="hero-meta-label">内置主流站点与自由扩展</span>
-              </div>
-              <div className="hero-meta-item">
-                <span className="hero-meta-num">漫影一体</span>
-                <span className="hero-meta-label">条漫日漫与 1080P 高清追番</span>
-              </div>
-              <div className="hero-meta-item">
-                <span className="hero-meta-num">双端同步</span>
-                <span className="hero-meta-label">iOS 与 Android 书架进度跨机还原</span>
-              </div>
-            </div>
+    <section className="hero-band" aria-label="JoyComic 2.1 产品概览">
+      <div className="jc-wrap hero-layout">
+        <div>
+          <div className="hero-kicker">
+            <span className="hero-kicker-dot" aria-hidden="true" />
+            <span>JoyComic {APP_VERSION} · iOS &amp; Android</span>
           </div>
 
-          <div className="hero-stage-shell">
-            <div
-              className="hardware-pedestal"
-              id="hero-pedestal"
-              ref={pedestalRef}
-              onPointerMove={handlePedestalMove}
-              onPointerLeave={handlePedestalLeave}
+          <h1 className="hero-heading">
+            <span className="hero-heading-line">
+              <span>多源聚流，</span>
+            </span>
+            <span className="hero-heading-line">
+              <span className="hero-heading-accent">双端尽览。</span>
+            </span>
+          </h1>
+
+          <p className="hero-copy">
+            内置 6 大主流漫画源与自定义扩展站点，把沉浸追漫与 1080P 高清看番装进同一款轻快客户端。
+          </p>
+
+          <div className="hero-actions">
+            <a href="#download" className="btn-primary">
+              <span>下载 v{APP_VERSION}</span>
+              <ArrowDown size={15} strokeWidth={2} aria-hidden="true" />
+            </a>
+
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost"
             >
-              <div className="device-viewport">
+              <span>GitHub</span>
+              <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+            </a>
+          </div>
+
+          <p className="hero-footnote">
+            免费开源 · 支持 iOS (IPA) 与 Android (正式签名 APK) ·{' '}
+            <button
+              type="button"
+              className="hero-inline-link"
+              onClick={onOpenDownload}
+            >
+              查看安装说明
+            </button>
+          </p>
+        </div>
+
+        <div className="hero-visual-col">
+          <div className="hero-studio-stage">
+            {HERO_SHOWCASE.map((item) => {
+              const isPrimary = item.key === activeKey;
+              return (
                 <div
-                  className="device-frame"
-                  id="hero-device-frame"
-                  ref={frameRef}
-                  data-orientation={currentStage.orientation}
+                  key={item.key}
+                  data-role={isPrimary ? 'primary' : 'secondary'}
+                  className="hero-phone-slot"
+                  onClick={!isPrimary ? () => setActiveKey(item.key) : undefined}
                 >
-                  <div className="device-glare" aria-hidden="true" />
                   <img
-                    id="hero-device-img"
-                    className={isSwapping ? 'is-swapping' : undefined}
-                    src={displayedStage.src}
-                    alt={displayedStage.alt}
-                    fetchPriority="high"
+                    src={item.src}
+                    alt={item.alt}
+                    width={768}
+                    height={1376}
+                    fetchPriority={isPrimary ? 'high' : 'auto'}
+                    loading="eager"
+                    className="hero-phone-img"
                   />
                 </div>
-              </div>
-              <div className="device-caption">
-                <div>
-                  <div className="device-caption-title" id="hero-cap-title">
-                    {displayedStage.title}
-                  </div>
-                  <div className="device-caption-sub" id="hero-cap-sub">
-                    {displayedStage.sub}
-                  </div>
-                </div>
-                <span className="version-chip" id="hero-cap-tag">
-                  {displayedStage.tag}
-                </span>
-              </div>
-            </div>
+              );
+            })}
+          </div>
 
-            <div className="stage-switcher" role="tablist" aria-label="实机界面切换">
-              <span className="stage-pill-indicator" id="stage-pill" ref={pillRef} aria-hidden="true" />
-              {HERO_STAGES.map((stage) => (
+          <div className="hero-stage-controls">
+            <div
+              className="hero-stage-tabs"
+              role="tablist"
+              aria-label="预览客户端界面"
+            >
+              {HERO_SHOWCASE.map((item) => (
                 <button
-                  key={stage.key}
-                  ref={(el) => {
-                    tabRefs.current[stage.key] = el;
-                  }}
+                  key={item.key}
                   type="button"
-                  className="stage-tab"
                   role="tab"
-                  aria-selected={activeKey === stage.key}
-                  data-stage={stage.key}
-                  onClick={() => handleStageSelect(stage)}
+                  aria-selected={item.key === activeKey}
+                  className="hero-stage-tab"
+                  onClick={() => setActiveKey(item.key)}
                 >
-                  {stage.tabLabel}
+                  {item.label}
                 </button>
               ))}
             </div>
+            <span className="hero-stage-caption">{activeItem.caption}</span>
           </div>
         </div>
       </div>

@@ -1,35 +1,47 @@
 import { useState } from 'react';
-import { AmbientBackdrop } from './components/AmbientBackdrop';
-import { DownloadModal } from './components/DownloadModal';
+import { CapabilitiesStrip } from './components/CapabilitiesStrip';
+import { CinemaExperienceSection } from './components/CinemaExperienceSection';
+import { DownloadModal, type PlatformTab } from './components/DownloadModal';
+import { DownloadSection } from './components/DownloadSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
-import { MediaLabSection } from './components/MediaLabSection';
-import { MultiSourceStudio } from './components/MultiSourceStudio';
 import { Navbar } from './components/Navbar';
-import { ReleaseLedger } from './components/ReleaseLedger';
-import { ResilienceBento } from './components/ResilienceBento';
+import { SourceIndexSection } from './components/SourceIndexSection';
 import { useScrollChoreography } from './hooks/useScrollChoreography';
 import { useTheme } from './hooks/useTheme';
 
 export function App() {
   const { toggleTheme } = useTheme();
   const [downloadOpen, setDownloadOpen] = useState(false);
+  const [modalPlatform, setModalPlatform] = useState<PlatformTab | undefined>(undefined);
 
   useScrollChoreography();
 
+  const openModal = (platform?: PlatformTab) => {
+    setModalPlatform(platform);
+    setDownloadOpen(true);
+  };
+
   return (
     <>
-      <AmbientBackdrop />
-      <Navbar onToggleTheme={toggleTheme} onOpenDownload={() => setDownloadOpen(true)} />
+      <div className="scroll-progress" id="scroll-progress" aria-hidden="true" />
+      <Navbar
+        onToggleTheme={toggleTheme}
+        onOpenDownload={() => openModal()}
+      />
       <main id="top">
-        <HeroSection onOpenDownload={() => setDownloadOpen(true)} />
-        <MultiSourceStudio />
-        <MediaLabSection />
-        <ResilienceBento />
-        <ReleaseLedger onOpenDownload={() => setDownloadOpen(true)} />
+        <HeroSection onOpenDownload={() => openModal()} />
+        <SourceIndexSection />
+        <CinemaExperienceSection />
+        <CapabilitiesStrip />
+        <DownloadSection onOpenModal={(p) => openModal(p)} />
       </main>
-      <Footer />
-      <DownloadModal open={downloadOpen} onClose={() => setDownloadOpen(false)} />
+      <Footer onOpenDownload={() => openModal()} />
+      <DownloadModal
+        open={downloadOpen}
+        initialPlatform={modalPlatform}
+        onClose={() => setDownloadOpen(false)}
+      />
     </>
   );
 }

@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 
 /**
- * Manages the top scroll progress indicator fallback and progressive
- * IntersectionObserver + scroll-sweep cascade for `.reveal-on-scroll` elements.
+ * Manages the top scroll progress bar fallback and one-shot staggered
+ * scroll reveal choreography for `.reveal-on-scroll` elements.
  */
 export function useScrollChoreography() {
   useEffect(() => {
@@ -44,10 +44,10 @@ export function useScrollChoreography() {
           }
         }
       },
-      { threshold: 0.04, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0.05, rootMargin: '0px 0px -6% 0px' },
     );
 
-    const sweepPassedAndVisible = () => {
+    const sweepVisible = () => {
       const triggerY = window.innerHeight * 0.94;
       for (const el of els) {
         if (el.classList.contains('is-visible')) continue;
@@ -59,27 +59,27 @@ export function useScrollChoreography() {
     };
 
     els.forEach((el) => obs.observe(el));
-    sweepPassedAndVisible();
+    sweepVisible();
 
-    let sweepRaf = false;
-    const onSweep = () => {
-      if (!sweepRaf) {
-        sweepRaf = true;
+    let rafPending = false;
+    const onScroll = () => {
+      if (!rafPending) {
+        rafPending = true;
         requestAnimationFrame(() => {
-          sweepPassedAndVisible();
-          sweepRaf = false;
+          sweepVisible();
+          rafPending = false;
         });
       }
     };
 
-    window.addEventListener('scroll', onSweep, { passive: true });
-    window.addEventListener('hashchange', onSweep);
-    window.addEventListener('resize', onSweep, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('hashchange', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
 
     cleanups.push(() => {
-      window.removeEventListener('scroll', onSweep);
-      window.removeEventListener('hashchange', onSweep);
-      window.removeEventListener('resize', onSweep);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('hashchange', onScroll);
+      window.removeEventListener('resize', onScroll);
       obs.disconnect();
       root.classList.remove('js-scroll-reveal');
     });

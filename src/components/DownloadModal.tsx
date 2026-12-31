@@ -1,29 +1,46 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
-import { RELEASES_URL } from '../data/siteData';
+import { APP_VERSION, DOWNLOAD_ASSETS, RELEASES_URL } from '../data/siteData';
 
-type PlatformTab = 'android' | 'ios';
+export type PlatformTab = 'ios' | 'android';
 
 interface DownloadModalProps {
   open: boolean;
+  initialPlatform?: PlatformTab;
   onClose: () => void;
 }
 
 function canTransitionDisplay() {
   const el = document.createElement('div');
   el.style.cssText = 'transition-property:display;transition-behavior:allow-discrete';
-  return (el.style as CSSStyleDeclaration & { transitionBehavior?: string }).transitionBehavior === 'allow-discrete';
+  return (
+    (el.style as CSSStyleDeclaration & { transitionBehavior?: string })
+      .transitionBehavior === 'allow-discrete'
+  );
 }
 
 function supportsTopLayerExit() {
   return canTransitionDisplay() && CSS.supports('transition-property', 'overlay');
 }
 
-export function DownloadModal({ open, onClose }: DownloadModalProps) {
+export function DownloadModal({
+  open,
+  initialPlatform,
+  onClose,
+}: DownloadModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [platform, setPlatform] = useState<PlatformTab>(() =>
-    typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent) ? 'android' : 'ios',
+    initialPlatform ??
+    (typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent)
+      ? 'android'
+      : 'ios'),
   );
+
+  useEffect(() => {
+    if (open && initialPlatform) {
+      setPlatform(initialPlatform);
+    }
+  }, [open, initialPlatform]);
 
   const closeTopLayer = useCallback(() => {
     const dialog = dialogRef.current;
@@ -43,7 +60,7 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
       if (dialog.open) dialog.close();
     };
     dialog.addEventListener('transitionend', finish, { once: true });
-    window.setTimeout(finish, 360);
+    window.setTimeout(finish, 320);
   }, []);
 
   useEffect(() => {
@@ -85,7 +102,12 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
       let pressedOutside = false;
       const outside = (e: PointerEvent) => {
         const r = dialog.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        return (
+          e.clientX < r.left ||
+          e.clientX > r.right ||
+          e.clientY < r.top ||
+          e.clientY > r.bottom
+        );
       };
       const onDown = (e: PointerEvent) => {
         pressedOutside = outside(e);
@@ -109,6 +131,11 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
     };
   }, [closeTopLayer, onClose]);
 
+  const directUrl =
+    platform === 'ios'
+      ? DOWNLOAD_ASSETS.ios.url
+      : DOWNLOAD_ASSETS.android.url;
+
   return (
     <dialog
       ref={dialogRef}
@@ -118,14 +145,16 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
       <div className="dialog-body">
         <div className="dialog-head">
           <div>
-            <span className="version-chip">JoyComic 2.1.0 · iOS &amp; Android</span>
-            <h1 id="download-modal-title" style={{ marginTop: 8 }}>
-              安装 JoyComic 2.1
-            </h1>
+            <p className="section-label" style={{ marginBottom: 4 }}>
+              JoyComic v{APP_VERSION}
+            </p>
+            <h2 id="download-modal-title" className="dialog-title">
+              双端安装说明
+            </h2>
           </div>
           <button
             type="button"
-            className="close-btn"
+            className="icon-btn"
             aria-label="关闭弹窗"
             autoFocus
             onClick={closeTopLayer}
@@ -134,35 +163,13 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
           </button>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="选择系统平台"
-          style={{
-            display: 'inline-flex',
-            gap: 6,
-            padding: 4,
-            borderRadius: 999,
-            background: 'var(--bg-subtle)',
-            border: '1px solid var(--border-hairline)',
-            marginBottom: 16,
-          }}
-        >
+        <div className="dialog-tabs" role="tablist" aria-label="选择系统平台">
           <button
             type="button"
             role="tab"
             aria-selected={platform === 'ios'}
+            className="dialog-tab"
             onClick={() => setPlatform('ios')}
-            style={{
-              padding: '7px 16px',
-              borderRadius: 999,
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: 13,
-              fontWeight: 600,
-              background: platform === 'ios' ? 'var(--accent)' : 'transparent',
-              color: platform === 'ios' ? '#ffffff' : 'var(--text-secondary)',
-              transition: 'background 160ms ease, color 160ms ease',
-            }}
           >
             iOS / iPadOS (IPA)
           </button>
@@ -170,75 +177,62 @@ export function DownloadModal({ open, onClose }: DownloadModalProps) {
             type="button"
             role="tab"
             aria-selected={platform === 'android'}
+            className="dialog-tab"
             onClick={() => setPlatform('android')}
-            style={{
-              padding: '7px 16px',
-              borderRadius: 999,
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: 13,
-              fontWeight: 600,
-              background: platform === 'android' ? 'var(--accent)' : 'transparent',
-              color: platform === 'android' ? '#ffffff' : 'var(--text-secondary)',
-              transition: 'background 160ms ease, color 160ms ease',
-            }}
           >
             Android (APK)
           </button>
         </div>
 
-        {platform === 'android' ? (
+        {platform === 'ios' ? (
           <ul className="install-steps">
             <li>
-              <strong>1. 下载正式签名 APK</strong>
-              现代主流安卓手机推荐下载 <code style={{ fontFamily: 'var(--font-mono)' }}>joycomic-v2.1.0-arm64-v8a-signed.apk</code>（老旧 32 位机型提供 <code style={{ fontFamily: 'var(--font-mono)' }}>armeabi-v7a</code> 备用包）。
+              <strong>1. 下载未签名 IPA 包</strong>
+              获取 <code>{DOWNLOAD_ASSETS.ios.filename}</code>（{DOWNLOAD_ASSETS.ios.size}）。
             </li>
             <li>
-              <strong>2. 直接安装，原生适配高刷全面屏</strong>
-              支持 120Hz 高刷新率、Edge-to-Edge 全面屏手势、自适应圆角图标与安卓返回键逻辑。
+              <strong>2. 巨魔商店或自签安装</strong>
+              推荐通过 TrollStore 免签永久安装；常规设备可使用 AltStore、SideStore 或 Sideloadly 自签安装。
             </li>
             <li>
-              <strong>3. 固定签名，后续无损覆盖升级</strong>
-              采用固定包名 <code style={{ fontFamily: 'var(--font-mono)' }}>top.ojason.joycomic</code> 与正式发布签名，后续版本可直接覆盖更新，不丢本地收藏与历史。
+              <strong>3. 旧版无损覆盖升级</strong>
+              已有老版本直接覆盖安装即可，本地书架、阅读记录与 WebDAV 设置都会完整保留。
             </li>
           </ul>
         ) : (
           <ul className="install-steps">
             <li>
-              <strong>1. 从发布页获取最新版 IPA</strong>
-              前往官方 GitHub Releases 页面下载最新版 <code style={{ fontFamily: 'var(--font-mono)' }}>joycomic-unsigned.ipa</code>（约 25 MB）。
+              <strong>1. 下载正式签名 APK</strong>
+              现代主流机型选择 <code>{DOWNLOAD_ASSETS.android.filename}</code>（{DOWNLOAD_ASSETS.android.size}）；32 位老机型可在页面或发布页下载 <code>armeabi-v7a</code> 版本。
             </li>
             <li>
-              <strong>2. 安装到 iPhone 或 iPad</strong>
-              支持 TrollStore（巨魔商店）免签永久安装，也可通过 AltStore、SideStore 或 Sideloadly 进行常规自签安装。
+              <strong>2. 允许安装未知来源应用</strong>
+              系统首次安装时按提示授权即可，已原生适配 120Hz 高刷新率与全面屏手势返回。
             </li>
             <li>
-              <strong>3. 老用户无缝升级</strong>
-              已有旧版用户可直接覆盖安装，原有书架收藏、阅读记录与 WebDAV 云端备份均可直接继承使用。
+              <strong>3. 固定签名方便日后更新</strong>
+              包名固定为 <code>top.ojason.joycomic</code>，后续发布新版本可直接覆盖升级不丢数据。
             </li>
           </ul>
         )}
 
         <div className="dialog-actions">
-          <button
-            type="button"
-            className="btn-island btn-island--ghost"
-            style={{ minHeight: 44, fontSize: 14 }}
-            onClick={closeTopLayer}
-          >
-            关闭
-          </button>
           <a
-            className="btn-island btn-island--hero"
-            style={{ minHeight: 44, fontSize: 14 }}
             href={RELEASES_URL}
             target="_blank"
             rel="noopener noreferrer"
+            className="btn-ghost"
           >
-            <span>前往下载页</span>
-            <span className="btn-island-circle" aria-hidden="true">
-              <ArrowUpRight size={14} strokeWidth={1.9} />
-            </span>
+            <span>发布页</span>
+            <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
+          </a>
+          <a
+            href={directUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary"
+          >
+            <span>{platform === 'ios' ? '直接下载 IPA' : '直接下载 APK'}</span>
           </a>
         </div>
       </div>
