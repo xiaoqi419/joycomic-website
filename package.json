@@ -1,9 +1,12 @@
 {
   "name": "joycomic-website",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "JoyComic 2.0 官网 — 多源漫画阅读与高清动漫影视 iOS 客户端",
+  "engines": {
+    "node": "24.x"
+  },
+  "description": "JoyComic 2.1 官网 — 多源漫画阅读与高清动漫影视 iOS & Android 客户端",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
