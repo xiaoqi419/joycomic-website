@@ -243,32 +243,32 @@ export interface LedgerEntry {
 
 export const RELEASE_LEDGER: LedgerEntry[] = [
   {
-    tag: '全新视觉',
-    title: '2.0 液态玻璃界面重塑',
-    desc: '全新浅色与深色双主题、精致悬浮胶囊导航栏与灵动过渡动效，观感贴合 iOS 原生设计质感。',
-    metric: '2.0.0 正式版',
+    tag: '双端上线',
+    title: 'Android 正式版首发，支持高刷与全面屏',
+    desc: '全新上线 Android 正式签名 APK，原生适配 120Hz 高刷新率、Edge-to-Edge 手势导航与系统返回逻辑，与 iOS 共用 WebDAV 云端同步。',
+    metric: 'v2.1.0 正式版',
     revealDelayMs: 0,
     entryStart: '0%',
     entryEnd: '26%',
   },
   {
-    tag: '内容扩展',
-    title: '6 大主流漫画源 + 高清动漫 + 自定义扩展',
-    desc: '覆盖哔咔、禁漫、E-Hentai、Hitomi、绅士漫画、nHentai 与扩展站点，看漫追番一站聚齐。',
-    metric: '多源一应俱全',
+    tag: '视觉精修',
+    title: '液态玻璃界面与全站交互细节打磨',
+    desc: '浅色与深色双主题、悬浮胶囊底栏、全站骨架屏与轻触觉反馈全面统一，阅读器控制栏与详情页布局更精致跟手。',
+    metric: 'iOS & Android',
     revealDelayMs: 130,
     entryStart: '4%',
     entryEnd: '30%',
   },
   {
-    tag: '细节打磨',
-    title: '翻页、看番、离线体验全面提速',
-    desc: '重写阅读调度与播放体验，重点解决裂图卡死、离线缺页、切线重播与跨设备同步烦恼。',
-    metric: '稳健流畅',
+    tag: '内容与稳健',
+    title: '6 大主流漫画源 + 高清动漫 + 离线导出',
+    desc: '覆盖哔咔、禁漫、E-Hentai、Hitomi、绅士漫画、nHentai 与自定义扩展，兼顾防裂图重试、离线缺页补下与整章 PDF 导出。',
+    metric: '多源一应俱全',
     revealDelayMs: 260,
     entryStart: '8%',
     entryEnd: '34%',
   },
 ];
 
-export const RELEASES_URL = 'https://github.com/xiaoqi419/JoyComic/releases';
+export const RELEASES_URL = 'https://github.com/xiaoqi419/JoyComic/releases/latest';

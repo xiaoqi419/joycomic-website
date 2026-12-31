@@ -150,7 +150,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
           <div>
             <span className="eyebrow hero-eyebrow">
               <span className="eyebrow-dot" aria-hidden="true" />
-              JOYCOMIC 2.0 · 全新升级 · iOS
+              JOYCOMIC 2.1 · iOS &amp; ANDROID
             </span>
             <h1 className="hero-title">
               <span className="hero-line-clip">
@@ -163,7 +163,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
               </span>
             </h1>
             <p className="hero-subtitle">
-              为 iPhone 与 iPad 焕新打造的多源漫画与高清追番客户端。集结 6 大主流站点与自定义扩展，让你在一个优雅流畅的 App 里，随心看漫、追番、离线珍藏。
+              为 iOS 与 Android 双端焕新打造的多源漫画与高清追番客户端。集结 6 大主流站点与自定义扩展，让你在手机与平板上随心看漫、追番、离线珍藏。
             </p>
             <div className="hero-cta-row">
               <button
@@ -173,7 +173,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
                 onPointerMove={handleCtaPointerMove}
                 onPointerLeave={handleCtaPointerLeave}
               >
-                <span>下载 JoyComic 2.0</span>
+                <span>下载 JoyComic 2.1</span>
                 <span className="btn-island-circle" aria-hidden="true">
                   <ArrowUpRight size={16} strokeWidth={1.9} />
                 </span>
@@ -192,8 +192,8 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
                 <span className="hero-meta-label">条漫日漫与 1080P 高清追番</span>
               </div>
               <div className="hero-meta-item">
-                <span className="hero-meta-num">云端同步</span>
-                <span className="hero-meta-label">书架进度与单图收藏跨机还原</span>
+                <span className="hero-meta-num">双端同步</span>
+                <span className="hero-meta-label">iOS 与 Android 书架进度跨机还原</span>
               </div>
             </div>
           </div>

@@ -37,7 +37,7 @@ export function ReleaseLedger({ onOpenDownload }: ReleaseLedgerProps) {
               style={{ '--idx': 0 } as React.CSSProperties}
             >
               <span className="eyebrow-dot" />
-              2.0 全新升级
+              2.1 双端升级
             </span>
             <h2
               className="section-title reveal-stagger-child"
@@ -74,8 +74,8 @@ export function ReleaseLedger({ onOpenDownload }: ReleaseLedgerProps) {
           >
             <div className="double-bezel-core cta-core">
               <div>
-                <h2 className="cta-title">升级至 JoyComic 2.0</h2>
-                <p className="section-lead">iOS 原生体验 · 2.0 正式版 · 准备就绪</p>
+                <h2 className="cta-title">升级至 JoyComic 2.1</h2>
+                <p className="section-lead">iOS &amp; Android 双端正式版 · 准备就绪</p>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                 <button

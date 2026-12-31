@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { href: '#sources', label: '多源聚合', mobileLabel: '多源聚合站点' },
   { href: '#media', label: '阅读与追番', mobileLabel: '漫影双栖体验' },
   { href: '#resilience', label: '离线与同步', mobileLabel: '离线下载与云同步' },
-  { href: '#release', label: '2.0 亮点', mobileLabel: '2.0 全新亮点' },
+  { href: '#release', label: '更新亮点', mobileLabel: '2.1 更新亮点' },
 ];
 
 export function Navbar({ onToggleTheme, onOpenDownload }: NavbarProps) {
@@ -25,7 +25,7 @@ export function Navbar({ onToggleTheme, onOpenDownload }: NavbarProps) {
               <BookOpen size={15} strokeWidth={1.85} />
             </span>
             <span className="brand-name">JoyComic</span>
-            <span className="version-chip">2.0.0</span>
+            <span className="version-chip">2.1.0</span>
           </a>
 
           <div className="nav-links">
@@ -53,7 +53,7 @@ export function Navbar({ onToggleTheme, onOpenDownload }: NavbarProps) {
             </button>
 
             <button type="button" className="btn-island" onClick={onOpenDownload}>
-              <span>获取 2.0</span>
+              <span>获取 2.1</span>
               <span className="btn-island-circle" aria-hidden="true">
                 <ArrowUpRight size={14} strokeWidth={1.9} />
               </span>
@@ -96,7 +96,7 @@ export function Navbar({ onToggleTheme, onOpenDownload }: NavbarProps) {
             onOpenDownload();
           }}
         >
-          下载 JoyComic 2.0
+          下载 JoyComic 2.1
         </button>
       </div>
     </>
